@@ -1,5 +1,5 @@
 /**
- * TERACO.LABO SNS/Blog API
+ * TERACOLABO SNS/Blog API
  * - Blog HTML generation
  * - X (Twitter) + note posting (simulated)
  * - Health check + simple web-reservations intake
@@ -86,7 +86,7 @@ class BlogGenerator {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${this.escape(this.blogData.title)} - TERACO.LABO ブログ</title>
+  <title>${this.escape(this.blogData.title)} - TERACOLABO ブログ</title>
   <meta name="description" content="${this.escape(this.blogData.excerpt || '')}" />
 </head>
 <body>

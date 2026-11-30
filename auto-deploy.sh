@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# TERACO.LABO Website自動デプロイスクリプト
+# TERACOLABO Website自動デプロイスクリプト
 # 使用方法: ./auto-deploy.sh "コミットメッセージ"
 
 # 色付きメッセージ用の関数
@@ -24,7 +24,7 @@ else
     COMMIT_MESSAGE="$1"
 fi
 
-print_status "=== TERACO.LABO Website 自動デプロイ開始 ==="
+print_status "=== TERACOLABO Website 自動デプロイ開始 ==="
 
 # 現在のディレクトリを確認
 if [ ! -f "index.html" ]; then

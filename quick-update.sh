@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# TERACO.LABO Website クイック更新スクリプト
+# TERACOLABO Website クイック更新スクリプト
 # 使用方法: ./quick-update.sh
 
 # 色付きメッセージ用の関数
@@ -16,7 +16,7 @@ print_warning() {
     echo -e "\033[1;33m[WARNING]\033[0m $1"
 }
 
-print_status "=== TERACO.LABO Website クイック更新 ==="
+print_status "=== TERACOLABO Website クイック更新 ==="
 
 # 現在のディレクトリを確認
 if [ ! -f "index.html" ]; then

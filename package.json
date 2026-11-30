@@ -1,7 +1,7 @@
 {
   "name": "teraco-labo-blog-system",
   "version": "1.0.0",
-  "description": "TERACO.LABO ブログシステム with SNS連携機能",
+  "description": "TERACOLABO ブログシステム with SNS連携機能",
   "main": "api/social-integration.js",
   "scripts": {
     "start": "node blog-server.js",
@@ -34,7 +34,7 @@
     "social-media",
     "automation"
   ],
-  "author": "TERACO.LABO",
+  "author": "TERACOLABO",
   "license": "MIT",
   "engines": {
     "node": ">=16.0.0"
