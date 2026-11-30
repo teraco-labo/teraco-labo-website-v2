@@ -75,7 +75,8 @@ nav .container {
     height: var(--header-h);
 }
 .logo a { display: inline-flex; align-items: center; text-decoration: none; }
-.logo img { height: 40px; width: auto; }
+.logo img { height: 52px; width: auto; }
+@media (max-width: 768px) { .logo img { height: 46px; } }
 
 .nav-wrap { display: flex; align-items: center; gap: 1.5rem; }
 .nav-menu { display: flex; list-style: none; gap: 1.5rem; align-items: center; margin: 0; padding: 0; }
