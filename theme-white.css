@@ -401,10 +401,10 @@ footer {
 /* Keep logo within header height on all devices */
 .logo img {
   /* Restore original visual balance: logo slightly larger than header baseline */
-  height: 64px; /* 2026-11-30 ロゴは画面の点にそろえた 64px ちょうどで出す */
+  height: 52px; /* 2026-11-30 ロゴは大きいPNGを縮めて 52px で出す（藤崎さんの見比べで案1） */
   width: auto;
   display: block;
-  margin: 4px 0;
+  margin: 10px 0;
   object-fit: contain;
 }
 /* Enlarge header baseline on mobile so the logo doesn't look cramped */
