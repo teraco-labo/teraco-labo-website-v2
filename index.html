@@ -625,6 +625,18 @@
         padding: 6px 15px; cursor: pointer; border-radius: 999px; min-height: 36px; }
     .hero2-topics button::after { content: " ›"; opacity: .7; }
     .hero2-topics li:hover, .hero2-topics li:focus-within { background: #fff; border-color: var(--forest); }
+
+/* 無料会員サイトへのボタン（2026-11-30 藤崎さん「ホームページのメニューに無料会員のボタンを出して」） */
+.nav-member-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--white, #fff); color: var(--forest, #3f6b4f) !important;
+    border: 2px solid var(--forest, #3f6b4f);
+    padding: 0.56rem 1.15rem; border-radius: 99px; margin-right: 0.5rem;
+    font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    white-space: nowrap; transition: background 0.2s ease, transform 0.2s ease;
+}
+.nav-member-btn:hover { background: #f3f7f2; transform: translateY(-2px); }
+@media (max-width: 768px) { .nav-wrap .nav-member-btn { margin: 0.85rem 0 0; width: 100%; } }
 </style>
 
     <!--
@@ -787,6 +799,7 @@
                         <li role="none"><a href="#about" role="menuitem">代表紹介</a></li>
                         <li role="none"><a href="#faq" role="menuitem">よくある質問</a></li>
                     </ul>
+                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">無料会員</a>
                     <a href="https://lin.ee/WACibGu" class="nav-line-btn" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
                 </div>
                 <button
