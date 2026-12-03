@@ -246,6 +246,63 @@
   .news--ai .news-when{background:var(--ai);}
   .news-title{display:block;font-size:18px;font-weight:900;color:var(--ink);line-height:1.45;margin-top:4px;}
   .news-desc{display:block;font-size:13px;color:var(--muted);line-height:1.6;}
+
+  /* ===== 見やすさの手直し（2026-12-03 藤崎さん「みやすくブラッシュアップしたいな」・年配の生徒さん向けに文字と押す所を大きく） ===== */
+  body{font-size:18px;}
+  .page{max-width:500px;padding:36px 18px 64px;}
+  .brand{margin:0 0 14px;line-height:0;}
+  .brand-logo{height:48px;width:auto;}
+  @media (prefers-color-scheme: dark){.brand-logo{filter:invert(1);}}
+  .face{width:124px;height:124px;}
+  .name{font-size:32px;}
+  .real{font-size:16px;}
+  .catch{font-size:19px;}
+  .who{font-size:16.5px;color:var(--ink);}
+  .tags{gap:8px;}
+  .tags li{font-size:13.5px;padding:3px 11px;letter-spacing:0;}
+  /* 連絡の4つ：2つずつ2段にして、アイコンと文字を横並び・大きく */
+  .contact-row{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px;}
+  .cbtn{flex-direction:row;gap:10px;min-height:64px;padding:0 10px;}
+  .cic{width:28px;height:28px;flex:0 0 auto;}
+  .clabel{font-size:17px;}
+  .group-label,.others-label{font-size:15px;margin-top:36px;}
+  .site{padding:18px 20px;}
+  .site .s-title{font-size:19px;}
+  .site .s-desc{font-size:14.5px;}
+  .duo{padding:22px 10px 18px;margin-top:28px;}
+  .duo-h{font-size:21px;}
+  .duo-name{font-size:14px;}
+  .duo-lead{font-size:15.5px;}
+  .duo .second{padding:16px 30px 16px 14px;gap:12px;position:relative;min-height:72px;}
+  .duo .second-ic{width:32px;height:32px;}
+  .duo .second-title{font-size:18px;}
+  .duo .second-desc,.second-desc{font-size:14px;letter-spacing:0;}
+  .duo .news{padding:14px 30px 14px 16px;position:relative;}
+  .duo .news-title{font-size:19px;}
+  .news-desc{font-size:14px;letter-spacing:0;}
+  .news-when{font-size:13px;padding:2px 12px;}
+  .second-tag{font-size:12.5px;}
+  /* 押せる所の印（右はしの ›） */
+  .duo .second::after,.duo .news::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-52%);
+        font-size:26px;font-weight:700;line-height:1;color:currentColor;opacity:.45;}
+  .duo .second--plain::after,.duo .news::after{color:var(--muted);}
+  .duo .second--substack::after{color:var(--substack-ink);opacity:.8;}
+  .duo .news--feature::after{color:#fff;opacity:.8;}
+  /* 白地の緑の文字を濃く（読みやすさ） */
+  .second--plain.second--pl-line .second-ic{fill:#04893E;} .second--plain.second--pl-line .second-title{color:#04893E;}
+  .second--plain.second--pl-yt .second-title{color:#D11A10;}
+  @media (prefers-color-scheme: dark){
+    .second--plain.second--pl-line .second-ic{fill:#5FD38E;} .second--plain.second--pl-line .second-title{color:#5FD38E;}
+    .second--plain.second--pl-yt .second-title{color:#FF7A70;}
+  }
+  @media (prefers-color-scheme: dark){.news.news--feature{background:#2F5A3E;border-color:#2F5A3E;} .news.news--feature .news-when{color:#2F5A3E;}}
+  .ai-copy{font-size:15px;padding:12px;margin-top:4px;}
+  /* SNSのアイコン：3つずつ2段にして、大きく・名前も読める大きさに */
+  .duo--ai .others-row{grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:18px;}
+  .duo .ic{width:52px;height:52px;} .duo .ic svg{width:26px;height:26px;}
+  .duo .other-label{font-size:14px;color:var(--ink);}
+  .other{padding:4px 0;}
+  .foot{font-size:14px;color:var(--muted);}
 </style>
 <script type="application/ld+json">
 {
@@ -279,7 +336,7 @@
 
   <header class="head">
     <img class="face" src="img/face-chibi.jpg" width="112" height="112" alt="てらこ先生のイラスト">
-    <p class="brand">TERACOLABO</p>
+    <p class="brand"><img class="brand-logo" src="/images/teracolabo-logo-header.png?v=3" width="130" height="48" alt="TERACOLABO"></p>
     <h1 class="name">てらこ先生</h1>
     <p class="real">藤﨑 秀一</p>
     <p class="catch">「むずかしい」を<br>「かんたん」に変える先生</p>
