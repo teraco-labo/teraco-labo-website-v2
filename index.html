@@ -636,6 +636,11 @@
     white-space: nowrap; transition: background 0.2s ease, transform 0.2s ease;
 }
 .nav-member-btn:hover { background: #f3f7f2; transform: translateY(-2px); }
+.nav-member-btn .nav-member-free {
+    display: inline-block; margin-left: 0.45rem; padding: 0.1rem 0.5rem;
+    background: var(--forest, #3f6b4f); color: #fff; border-radius: 99px;
+    font-size: 0.72rem; font-weight: 700; line-height: 1.4;
+}
 @media (max-width: 768px) { .nav-wrap .nav-member-btn { margin: 0.85rem 0 0; width: 100%; } }
 </style>
 
@@ -799,7 +804,7 @@
                         <li role="none"><a href="#about" role="menuitem">代表紹介</a></li>
                         <li role="none"><a href="#faq" role="menuitem">よくある質問</a></li>
                     </ul>
-                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">無料会員</a>
+                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a>
                     <a href="https://lin.ee/WACibGu" class="nav-line-btn" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
                 </div>
                 <button
