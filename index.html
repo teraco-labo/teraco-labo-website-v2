@@ -513,21 +513,7 @@
         :root { --header-h: 64px; }
         .container { padding: 0 18px; }
 
-        .nav-wrap .nav-menu { display: none; }
-        .nav-wrap {
-            position: fixed; top: var(--header-h); left: 0; right: 0;
-            background: var(--cream); flex-direction: column; align-items: stretch;
-            padding: 0.5rem 1.1rem 1.1rem; gap: 0;
-            box-shadow: 0 8px 24px rgba(0,0,0,.08);
-            border-bottom: 1px solid var(--tl-border);
-            z-index: 998; display: none;
-        }
-        .nav-wrap.active { display: flex; }
-        .nav-wrap .nav-menu { display: flex; flex-direction: column; gap: 0; width: 100%; }
-        .nav-wrap .nav-menu li { width: 100%; border-top: 1px solid var(--tl-border); }
-        .nav-wrap .nav-menu a { display: block; padding: 0.95rem 0.2rem; font-size: 1rem; min-height: 48px; display: flex; align-items: center; }
-        .nav-wrap .nav-line-btn { margin-top: 0.85rem; width: 100%; }
-        .mobile-menu-toggle { display: flex; }
+        /* メニューの開閉（三本線）は 1000px 以下へ移した（2026-12-07） */
 
         .hero2 { height: auto; }
         .hero2-img { position: relative; height: 260px; }
@@ -641,10 +627,28 @@
     background: var(--forest, #3f6b4f); color: #fff; border-radius: 99px;
     font-size: 0.72rem; font-weight: 700; line-height: 1.4;
 }
-@media (max-width: 768px) { .nav-wrap .nav-member-btn { margin: 0.85rem 0 0; width: 100%; } }
+/* 三本線のメニューに切り替える幅を 768px → 1000px に（2026-12-07 中くらいの画面でメニューがはみ出していたため） */
+@media (max-width: 1000px) {
+    .nav-wrap .nav-menu { display: none; }
+        .nav-wrap {
+            position: fixed; top: var(--header-h); left: 0; right: 0;
+            background: var(--cream); flex-direction: column; align-items: stretch;
+            padding: 0.5rem 1.1rem 1.1rem; gap: 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,.08);
+            border-bottom: 1px solid var(--tl-border);
+            z-index: 998; display: none;
+        }
+        .nav-wrap.active { display: flex; }
+        .nav-wrap .nav-menu { display: flex; flex-direction: column; gap: 0; width: 100%; }
+        .nav-wrap .nav-menu li { width: 100%; border-top: 1px solid var(--tl-border); }
+        .nav-wrap .nav-menu a { display: block; padding: 0.95rem 0.2rem; font-size: 1rem; min-height: 48px; display: flex; align-items: center; }
+        .nav-wrap .nav-line-btn { margin-top: 0.85rem; width: 100%; }
+        .mobile-menu-toggle { display: flex; }
+}
+@media (max-width: 1000px) { .nav-wrap .nav-member-btn { margin: 0.85rem 0 0; width: 100%; } }
 /* 幅が狭いときも会員サイトのボタンを三本線の左に出す（2026-12-07 藤崎さん「会員サイトのボタンはどこにあるのかな」） */
 .nav-member-mobile { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
     .nav-member-mobile {
         display: inline-flex; align-items: center; margin-left: auto; margin-right: 6px;
         padding: 0.35rem 0.7rem; border: 2px solid var(--forest, #3f6b4f); border-radius: 99px;
@@ -707,12 +711,24 @@
 
     header { background: var(--cream) !important; backdrop-filter: none !important; border-bottom: 1px solid var(--tl-border) !important; box-shadow: none !important; min-height: 0 !important; }
     nav { padding: 0 !important; min-height: 0 !important; }
-    header nav .container { justify-content: space-between !important; margin-left: 0 !important; margin-right: 0 !important; gap: 0; }
+    header nav .container { justify-content: space-between !important; margin-left: auto !important; margin-right: auto !important; max-width: 1240px; gap: 2rem; }
+    /* 2026-12-07 大きい画面でロゴとメニューが左に寄って詰まっていたので、真ん中にそろえて間をあける（藤崎さん「バランス悪いね、詰めすぎ」） */
+    .logo { flex-shrink: 0 !important; }
+    @media (max-width: 1000px) { header nav .container { gap: 0; } }
     .logo { margin-right: 0 !important; }
     .nav-menu { margin-left: 0 !important; gap: 1.5rem !important; }
     .nav-menu a { padding: 0 !important; color: var(--nav-text) !important; }
     .nav-menu a:hover, .nav-menu a.active { color: var(--forest) !important; background: none !important; }
     .nav-menu a::after { content: none !important; }
+    /* 中くらいの画面（ノートパソコン・タブレットの横）はメニューを少し小さく詰めて、ロゴがつぶれないようにする */
+    @media (min-width: 1001px) and (max-width: 1180px) {
+        header nav .container { gap: 1rem; }
+        .nav-menu { gap: 0.9rem !important; }
+        .nav-menu a { font-size: 0.82rem !important; }
+        .nav-wrap .nav-member-btn { margin-left: 0.8rem !important; padding: 0.45rem 0.8rem !important; font-size: 0.82rem !important; }
+        .nav-wrap .nav-member-btn .nav-member-free { margin-left: 0.3rem; padding: 0.05rem 0.4rem; font-size: 0.66rem; }
+        .nav-wrap .nav-line-btn { padding: 0.5rem 0.9rem !important; font-size: 0.82rem !important; }
+    }
     .logo img { height: 52px !important; margin: 0 !important; }
     @media (max-width: 768px) { .logo img { height: 52px !important; } }
     .logo a { padding: 6px 0; }
