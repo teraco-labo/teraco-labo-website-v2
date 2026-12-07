@@ -480,3 +480,19 @@ footer.access-footer {
     font-size: 0.72rem; font-weight: 700; line-height: 1.4;
 }
 @media (max-width: 768px) { .nav-wrap .nav-member-btn { margin: 0.85rem 0 0; width: 100%; } }
+/* 幅が狭いときも会員サイトのボタンを三本線の左に出す（2026-12-07 藤崎さん「会員サイトのボタンはどこにあるのかな」） */
+.nav-member-mobile { display: none; }
+@media (max-width: 768px) {
+    .nav-member-mobile {
+        display: inline-flex; align-items: center; margin-left: auto; margin-right: 6px;
+        padding: 0.35rem 0.7rem; border: 2px solid var(--forest, #3f6b4f); border-radius: 99px;
+        background: var(--white, #fff); color: var(--forest, #3f6b4f) !important;
+        font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;
+    }
+    .nav-member-mobile .nav-member-free {
+        display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.4rem;
+        background: var(--forest, #3f6b4f); color: #fff; border-radius: 99px;
+        font-size: 0.68rem; font-weight: 700; line-height: 1.4;
+    }
+}
+@media (max-width: 360px) { .nav-member-mobile .nav-member-free { display: none; } }
