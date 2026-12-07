@@ -58,7 +58,7 @@
                     <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a>
                     <a href="https://lin.ee/WACibGu" class="nav-line-btn" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
                 </div>
-                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a><script>/* 会員サイトにログインしている人には「無料」の札を出さない（2026-12-07） */if(/(?:^|; )tl_member=1/.test(document.cookie)){document.querySelectorAll(".nav-member-free").forEach(function(e){e.remove()});document.querySelectorAll(".nav-member-btn,.nav-member-mobile").forEach(function(e){e.setAttribute("aria-label","会員サイト")})}</script>
+                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a><script>/* 会員サイトにログインしている人には「無料」の札を出さない（2026-12-07）。印（tl_member）が無くても会員サイトに直接たずねる */(function(){function m(){document.querySelectorAll(".nav-member-free").forEach(function(e){e.remove()});document.querySelectorAll(".nav-member-btn,.nav-member-mobile").forEach(function(e){e.setAttribute("aria-label","会員サイト")})}if(/(?:^|; )tl_member=1/.test(document.cookie)){m();return}try{fetch("https://members.teraco-labo.com/api/me",{credentials:"include"}).then(function(r){return r.json()}).then(function(d){if(d&&d.member)m()}).catch(function(){})}catch(e){}})();</script>
                 <button
                     class="mobile-menu-toggle"
                     id="menu-toggle"
