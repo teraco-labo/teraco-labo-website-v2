@@ -1,0 +1,12 @@
+/* 新しいロゴ（決定版 K4・2026-12-24）の大きさ。上の欄は英語なし（小さいと英語が読めないため）。大きいPNGを縮めて出す */
+header .logo a { height: 64px; box-sizing: border-box; display: inline-flex; align-items: center; }
+header .logo img { width: 232px !important; height: auto !important; max-width: none !important; margin: 0 !important; }
+@media (min-width: 1181px) and (max-width: 1400px) { header .logo img { width: 200px !important; } }
+@media (min-width: 1001px) and (max-width: 1180px) { header .logo img { width: 176px !important; } }
+@media (max-width: 768px) { header .logo img { width: 156px !important; } }
+@media (max-width: 374px) { header .logo img { width: 124px !important; } }
+/* 特商法・プライバシー・教材キットなど、上の欄の作りが違うページ */
+.policy-header a img, .kit-header .kit-logo img { width: 232px !important; height: auto !important; max-width: 62vw !important; }
+@media (max-width: 768px) { .policy-header a img, .kit-header .kit-logo img { width: 176px !important; } }
+/* 横長のロゴとメニューがくっつかないように、上の欄の幅をトップページ（1240px）とそろえる */
+@media (min-width: 1181px) { header nav .container { max-width: 1240px !important; } }
