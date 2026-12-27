@@ -298,7 +298,7 @@
         font-size: 12px; font-weight: 700; letter-spacing: .14em;
         color: var(--tl-muted); border-right: 1px solid var(--tl-border);
     }
-    .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
     .audience-route {
         position: relative; display: flex; align-items: center;
         min-height: 92px; padding: 17px 30px;
@@ -814,6 +814,37 @@
     }
     </style>
 <link rel="stylesheet" href="/logo-k4.css">
+<style>
+/* デジタル寺子屋に入門（2026-12-27）。入門証は会員サイト（members.teraco-labo.com）と同じ形 */
+.nyumon-band{padding:76px 0;color:#fff;background:radial-gradient(90% 120% at 88% 8%,#5b8a6b 0%,rgba(91,138,107,0) 62%),linear-gradient(168deg,#3f6b4f 0%,#2f5540 100%);scroll-margin-top:var(--header-h)}
+.nb-in{display:grid!important;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:center}
+.nyumon-band .nb-tag{font-size:16px;font-weight:700;letter-spacing:.08em;color:#cfe3d2;margin:0 0 10px}
+.nyumon-band h2{font-family:var(--font-serif);font-size:34px;line-height:1.55;font-weight:700;color:#fff!important;margin:0 0 16px}
+.nyumon-band .nb-lead{font-size:17px;line-height:1.95;color:#fff;margin:0 0 16px;max-width:31em}
+.nyumon-band .nb-in>div>ul{list-style:none;margin:0 0 26px;padding:0}.nyumon-band .nb-in>div>ul li{position:relative;padding:4px 0 4px 30px;font-size:17px;font-weight:700}
+.nyumon-band .nb-in>div>ul li::before{content:"";position:absolute;left:6px;top:11px;width:7px;height:12px;border:solid #bfe0c6;border-width:0 2.500px 2.500px 0;transform:rotate(42deg)}
+.nyumon-band .nb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:8px 44px;border-radius:999px;background:#fff;color:#305440!important;font-size:19px;font-weight:700;letter-spacing:.05em;text-decoration:none;box-shadow:0 8px 22px rgba(10,22,15,.28)}
+.nyumon-band .nb-btn:hover{background:#eef3ea}.nyumon-band .nb-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.nyumon-band .nb-note{font-size:15px;color:#e1ecdf;margin:14px 0 0}
+.nyumon-card{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:420px;border-radius:18px;background:linear-gradient(150deg,#fffefa,#f4efe2);color:#26302a;box-shadow:0 2px 3px rgba(10,22,15,.22),0 22px 44px -10px rgba(10,22,15,.5);line-height:1.5}
+.nyumon-card .ny-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.17}
+.nyumon-card .ny-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}.nyumon-card .ny-top img{width:136px;height:auto}
+.nyumon-card .ny-top b{font-size:22px;font-weight:900;letter-spacing:.16em;margin-right:-.16em;color:#305440}
+.nyumon-card .ny-mid{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:center;padding:14px 20px 18px}
+.nyumon-card .ny-mid img{width:88px;height:104px;object-fit:cover;border-radius:10px;background:#dfeade}
+.nyumon-card dl{margin:0}.nyumon-card dt{font-size:13px;color:#5d645d}.nyumon-card dd{margin:0 0 6px;font-size:20px;font-weight:700;color:#747b70;border-bottom:1px solid #cfd2c0}.nyumon-card dd.d{font-size:17px;border:0;margin:0;color:#26302a}
+.nyumon-card .ny-foot{padding:11px 20px 14px;background:rgba(63,107,79,.1);border-top:1px solid rgba(63,107,79,.18)}.nyumon-card .ny-foot span{font-size:14px;font-weight:700;color:#305440}
+.nyumon-card ol{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:5px 0 0;padding:0}.nyumon-card li{display:grid;place-items:center;height:30px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #c5d3c5;font-size:15px;font-weight:700;color:#5d645d}
+.nyumon-card li:first-child{box-shadow:inset 0 0 0 2px #3f6b4f;color:#305440}
+.nyumon-band .nb-tag{color:#cfe3d2!important}.nyumon-band .nb-lead,.nyumon-band .nb-in>div>ul li{color:#fff!important}.nyumon-band .nb-note{color:#e1ecdf!important}
+body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color:#305440!important;text-decoration:none!important}.nyumon-card .ny-foot li,.nyumon-card dt{color:#5d645d!important}
+@media(max-width:430px){.nav-member-mobile{padding:.4rem .62rem!important;font-size:.78rem!important;margin-right:2px!important}header .logo img{width:138px!important;height:auto!important}}
+/* 上のボタンは緑で塗って見つけやすく */
+.nav-member-btn,.nav-member-mobile{background:var(--forest)!important;color:#fff!important}.nav-member-btn:hover{background:var(--forest-dark)!important}
+.nav-member-btn .nav-member-free,.nav-member-mobile .nav-member-free{background:#fff!important;color:var(--forest)!important}
+@media(max-width:1000px){.nb-in{grid-template-columns:1fr;gap:36px}}
+@media(max-width:768px){.nyumon-band{padding:56px 0}.nyumon-band h2{font-size:27px}.nyumon-band .nb-btn{width:100%}.audience-grid{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
@@ -838,10 +869,10 @@
                         <li role="none"><a href="#about" role="menuitem">代表紹介</a></li>
                         <li role="none"><a href="#faq" role="menuitem">よくある質問</a></li>
                     </ul>
-                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a>
+                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="デジタル寺子屋に無料で入門する（会員サイト）"><span class="nav-member-name">寺子屋に入門</span><span class="nav-member-free">無料</span></a>
                     <a href="https://lin.ee/WACibGu" class="nav-line-btn" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
                 </div>
-                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a><script>/* 会員サイトにログインしている人には「無料」の札を出さない（2026-12-07）。印（tl_member）が無くても会員サイトに直接たずねる */(function(){function m(){document.querySelectorAll(".nav-member-free").forEach(function(e){e.remove()});document.querySelectorAll(".nav-member-btn,.nav-member-mobile").forEach(function(e){e.setAttribute("aria-label","会員サイト")})}if(/(?:^|; )tl_member=1/.test(document.cookie)){m();return}try{fetch("https://members.teraco-labo.com/api/me",{credentials:"include"}).then(function(r){return r.json()}).then(function(d){if(d&&d.member)m()}).catch(function(){})}catch(e){}})();</script>
+                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="デジタル寺子屋に無料で入門する（会員サイト）"><span class="nav-member-name">寺子屋に入門</span><span class="nav-member-free">無料</span></a><script>/* 会員サイトにログインしている人には「無料」の札を出さない（2026-12-07）。印（tl_member）が無くても会員サイトに直接たずねる */(function(){function m(){document.querySelectorAll(".nav-member-free").forEach(function(e){e.remove()});document.querySelectorAll(".nav-member-name").forEach(function(e){e.textContent="会員サイト"});var n=document.getElementById("nyumon-btn");if(n){n.textContent="会員サイトを開く"};document.querySelectorAll(".nav-member-btn,.nav-member-mobile").forEach(function(e){e.setAttribute("aria-label","会員サイト")})}if(/(?:^|; )tl_member=1/.test(document.cookie)){m();return}try{fetch("https://members.teraco-labo.com/api/me",{credentials:"include"}).then(function(r){return r.json()}).then(function(d){if(d&&d.member)m()}).catch(function(){})}catch(e){}})();</script>
                 <button
                     class="mobile-menu-toggle"
                     id="menu-toggle"
@@ -914,6 +945,12 @@
                             <span class="audience-route-title">教室で学びたい</span>
                         </span>
                     </a>
+                    <a href="#nyumon" class="audience-route detail-link">
+                        <span>
+                            <span class="audience-route-label">遠くの方・まず試したい方</span>
+                            <span class="audience-route-title">家で、無料で始めたい</span>
+                        </span>
+                    </a>
                     <a href="#business" class="audience-route detail-link">
                         <span>
                             <span class="audience-route-label">学校・塾・法人・行政の方</span>
@@ -967,6 +1004,29 @@
                 </div>
 
             </div>
+        </section>
+
+        <!-- ===================================================
+             デジタル寺子屋に入門（無料の会員サイトへの入り口・2026-12-27）
+        =================================================== -->
+        <section id="nyumon" class="nyumon-band" aria-labelledby="nyumon-title">
+            <div class="container nb-in">
+                <div>
+                    <p class="nb-tag">家で学びたい方へ</p>
+                    <h2 id="nyumon-title">デジタル寺子屋に、<br>入門しませんか。</h2>
+                    <p class="nb-lead">スマホ、パソコン、AI。その垣根をなくす、てらこ先生の会員サイトです。1日5分の講座から始められます。</p>
+                    <ul><li>7日間のAI講座と、修了証</li><li>スマホ・パソコン・AIの動画</li><li>言葉を調べられる、AI用語辞典</li></ul>
+                    <a class="nb-btn" id="nyumon-btn" href="https://members.teraco-labo.com/join?from=hp">無料で入門する</a>
+                    <p class="nb-note">メールアドレスだけで入門できます。パスワードはいりません。</p>
+                </div>
+                <div class="nyumon-card" aria-label="入門証の見本">
+                    <svg class="ny-lines" viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#3f6b4f" stroke-width=".8"><path d="M-10 20C80 -24 150 66 240 20S390 -8 430 26"/><path d="M-10 34C80 -10 150 80 240 34S390 6 430 40"/><path d="M-10 48C80 4 150 94 240 48S390 20 430 54"/><path d="M-10 62C80 18 150 108 240 62S390 34 430 68"/><path d="M-10 76C80 32 150 122 240 76S390 48 430 82"/><path d="M-10 90C80 46 150 136 240 90S390 62 430 96"/><path d="M-10 104C80 60 150 150 240 104S390 76 430 110"/><path d="M-10 118C80 74 150 164 240 118S390 90 430 124"/><path d="M-10 132C80 88 150 178 240 132S390 104 430 138"/><path d="M-10 146C80 102 150 192 240 146S390 118 430 152"/><path d="M-10 160C80 116 150 206 240 160S390 132 430 166"/><path d="M-10 174C80 130 150 220 240 174S390 146 430 180"/><path d="M-10 188C80 144 150 234 240 188S390 160 430 194"/><path d="M-10 202C80 158 150 248 240 202S390 174 430 208"/><path d="M-10 216C80 172 150 262 240 216S390 188 430 222"/></g></svg>
+                    <div class="ny-top"><img src="/images/teracolabo-logo-k4-noen.png" alt=""><b>入門証</b></div>
+                    <div class="ny-mid"><img src="images/terako-sensei-icon.jpg" alt=""><dl><dt>お名前</dt><dd>あなたのお名前</dd><dt>入門日</dt><dd class="d" id="ny-date">きょう</dd></dl></div>
+                    <div class="ny-foot"><span>7日間のAI講座</span><ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol></div>
+                </div>
+            </div>
+            <script>(function(){var d=new Date();document.getElementById("ny-date").textContent=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"})();</script>
         </section>
 
         <!-- ===================================================
