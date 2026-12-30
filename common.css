@@ -65,3 +65,4 @@ a.ol-btn:not(#_):hover{background:var(--forest-dark,#2f5540)}
 @media(max-width:760px){.ol-box{grid-template-columns:1fr;padding:24px 20px}.ol-box h3{font-size:21px}a.ol-btn:not(#_){width:100%}.ol-side{justify-items:stretch}}
 .ol-cond{font-size:14.5px;line-height:1.75;color:var(--tl-text,#2b2823)}
 .ol-cond strong{font-weight:700}
+a.ol-pay:not(#_){color:var(--forest-dark,#2f5540)!important;font-size:16px;font-weight:700;text-decoration:underline!important;text-underline-offset:4px;padding:8px 0}
