@@ -297,6 +297,15 @@
 
                             <div id="service-details-lesson" class="service-details">
                                 <h4>個人レッスン 詳細設定</h4>
+                                <div class="detail-group">
+                                    <label class="detail-label" for="lesson-style">受け方</label>
+                                    <select name="lesson-style" id="lesson-style" class="form-select">
+                                        <option value="">選択してください</option>
+                                        <option value="room">教室で</option>
+                                        <option value="online">オンライン（Zoom）で</option>
+                                        <option value="undecided">まだ決まっていない</option>
+                                    </select>
+                                </div>
                                 <div class="detail-row">
                                     <div class="detail-group">
                                         <label class="detail-label">使いたい機器</label>
@@ -528,6 +537,8 @@
                     break;
 
                 case 'lesson':
+                    const lessonStyle = getSelectValue('lesson-style');
+                    if (lessonStyle) details += `受け方: ${lessonStyle}\n`;
                     const lessonDevice = getSelectValue('lesson-device');
                     const lessonTimeslot = getSelectValue('lesson-timeslot');
                     const lessonDays = getCheckboxValues('lesson-days');
@@ -603,6 +614,8 @@
             const params = new URLSearchParams(location.search);
             const service = params.get('service');
             const plan = params.get('plan');
+            // オンライン個人レッスンの案内から来た方は「受け方」を先に選んでおく
+            if (service === 'lesson' && params.get('style') === 'online') document.getElementById('lesson-style').value = 'online';
             if (service) {
                 const input = document.querySelector(`input[name="service"][value="${service}"]`);
                 if (input) {

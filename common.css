@@ -47,3 +47,21 @@
 .access-footer .access-info{font-size:15px}
 .tk-band.soft{background:var(--cream);border-top:1px solid var(--tl-border,#eae4d8)}
 .price-note a{color:var(--forest);font-weight:700}
+
+/* 2026-12-30 オンライン個人レッスンの案内（トップの料金欄と lesson.html） */
+.ol-box{max-width:980px;margin:28px auto 0;padding:30px 34px;border-radius:14px;background:var(--cream);border:1.5px solid #b9cdbd;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 44px;align-items:center;scroll-margin-top:120px}
+.ol-box h3{font-family:var(--font-serif);font-size:23px;line-height:1.5;margin:0 0 8px;color:var(--tl-text,#2b2823)}
+.ol-box p{margin:0 0 12px;font-size:16px;line-height:1.85;color:var(--body-text,#5a554c)}
+.ol-box ul{list-style:none;margin:0;padding:0}
+.ol-box li{position:relative;padding:3px 0 3px 26px;font-size:16px;line-height:1.7;color:var(--tl-text,#2b2823)}
+.ol-box li::before{content:"";position:absolute;left:5px;top:10px;width:6px;height:11px;border:solid var(--forest,#3f6b4f);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.ol-side{text-align:center;display:grid;gap:12px;justify-items:center}
+.ol-price{font-size:16px;color:var(--tl-text,#2b2823)}
+.ol-price b{font-size:30px;color:var(--forest-dark,#2f5540);margin-left:4px}
+a.ol-btn:not(#_){display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:6px 28px;border-radius:999px;background:var(--forest,#3f6b4f);color:#fff!important;font-size:17px;font-weight:700;text-decoration:none!important;white-space:nowrap}
+a.ol-btn:not(#_):hover{background:var(--forest-dark,#2f5540)}
+.nyumon-band .nb-next{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:16px;line-height:1.8;color:#fff!important}
+.nyumon-band .nb-next a:not(#_){color:#fff!important;font-weight:700;text-decoration:underline!important;text-underline-offset:4px}
+@media(max-width:760px){.ol-box{grid-template-columns:1fr;padding:24px 20px}.ol-box h3{font-size:21px}a.ol-btn:not(#_){width:100%}.ol-side{justify-items:stretch}}
+.ol-cond{font-size:14.5px;line-height:1.75;color:var(--tl-text,#2b2823)}
+.ol-cond strong{font-weight:700}
