@@ -91,7 +91,7 @@
         </nav>
     </header>
     <main id="main-content">
-        <p class="py-draft" role="note">これは試作です。まだお支払いはできません。</p>
+        <p class="py-draft" role="note">これは試作です。テスト用の支払い画面につながります。本物のカードは入れないでください。</p>
         <section class="py-top"><div class="container">
             <h1>個人レッスンのお支払い</h1>
             <p>教室でも、オンライン（Zoom）でも、料金は同じです。<br>1回50分、先生と1対1で進めます。</p>
@@ -228,10 +228,10 @@
     </script>
     <script>
     (function(){
-        /* 本番では link に Stripe の支払いリンクを入れる（空のあいだは試作の小窓が出る） */
-        var P={'1':{n:'1回だけ',c:'50分 × 1回',t:'決めた日時に1回',y:'8,000円',link:''},
-               '4':{n:'4回チケット',c:'50分 × 4回',t:'買った日から6か月',y:'24,000円',link:''},
-               '8':{n:'8回チケット',c:'50分 × 8回',t:'買った日から1年',y:'45,000円',link:''}};
+        /* いまは Stripe のテスト用リンク（test_）。公開の前に、本番用のリンク3つへ必ず差し替える（空にすると試作の小窓が出る） */
+        var P={'1':{n:'1回だけ',c:'50分 × 1回',t:'決めた日時に1回',y:'8,000円',link:'https://buy.stripe.com/test_00w8wQcladJwehGbuUfAc00'},
+               '4':{n:'4回チケット',c:'50分 × 4回',t:'買った日から6か月',y:'24,000円',link:'https://buy.stripe.com/test_9B628s2KAaxkb5u1UkfAc01'},
+               '8':{n:'8回チケット',c:'50分 × 8回',t:'買った日から1年',y:'45,000円',link:'https://buy.stripe.com/test_eVq4gA2KAdJwgpO9mMfAc02'}};
         var $=function(i){return document.getElementById(i)},r=document.querySelectorAll('input[name=plan]');
         function cur(){return P[document.querySelector('input[name=plan]:checked').value]}
         function show(){var p=cur();$('py-name').textContent=p.n;$('py-cont').textContent=p.c;$('py-term').textContent=p.t;$('py-total').textContent=p.y}
