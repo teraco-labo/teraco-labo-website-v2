@@ -10,7 +10,7 @@ MAP = "https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E%E7
 YEAR = 2026
 # ページ名: いま居る場所（上の欄で緑になる項目）
 PAGES = {"index": "", "taiken": "taiken", "smartphone": "services", "ai": "services", "lesson": "lesson",
-         "instructor": "business", "video": "business", "contact": "", "404": ""}
+         "instructor": "business", "video": "business", "contact": "", "404": "", "pay": "lesson", "pay-thanks": "lesson"}
 MENU = [("taiken", "/taiken.html", "無料体験会"), ("services", "#services", "教室と料金"), ("lesson", "/lesson.html", "個人レッスン"),
         ("business", "#business", "法人・行政の方"), ("about", "#about", "代表紹介"), ("faq", "#faq", "よくある質問")]
 FOOT = [("教室に通う", [("/taiken.html", "無料体験会"), ("/smartphone.html", "スマホ・タブレット教室"), ("/ai.html", "パソコンAI教室"), ("/lesson.html", "個人レッスン"), ("/map.html", "地図と駐車場")]),
