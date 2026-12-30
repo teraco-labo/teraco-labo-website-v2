@@ -1,0 +1,16 @@
+/_site
+/.git
+/.github
+/.publish-exclude
+/.gitignore
+/.env*
+*.md
+*.gs
+*.sh
+gas/
+/tools/build_common.py
+/api
+/debug-test.html
+/logo-test
+/teraco-labo-website
+/images/backup

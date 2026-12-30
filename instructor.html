@@ -80,41 +80,32 @@
     }
     </style>
 <link rel="stylesheet" href="/logo-k4.css">
+<link rel="stylesheet" href="/common.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
 
     <header>
-        <nav>
+        <nav aria-label="メインメニュー">
             <div class="container">
                 <div class="logo">
-                    <a href="index.html" aria-label="TERACOLABO トップページへ">
-                        <img src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO ロゴ">
-                    </a>
+                    <a href="/" aria-label="TERACOLABO トップページへ"><img src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO ロゴ"></a>
                 </div>
                 <div class="nav-wrap" id="nav-wrap">
-                    <ul class="nav-menu" id="nav-menu" role="menubar">
-                        <li role="none"><a href="index.html#services" role="menuitem">教室のご案内</a></li>
-                        <li role="none"><a href="instructor.html" role="menuitem" class="active">法人・行政の方</a></li>
-                        <li role="none"><a href="lesson.html" role="menuitem">個人レッスン</a></li>
-                        <li role="none"><a href="index.html#about" role="menuitem">代表紹介</a></li>
-                        <li role="none"><a href="index.html#faq" role="menuitem">よくある質問</a></li>
+                    <ul class="nav-menu" id="nav-menu">
+                        <li><a href="/taiken.html">無料体験会</a></li>
+                        <li><a href="/#services">教室と料金</a></li>
+                        <li><a href="/lesson.html">個人レッスン</a></li>
+                        <li><a href="/#business" class="active" aria-current="page">法人・行政の方</a></li>
+                        <li><a href="/#about">代表紹介</a></li>
+                        <li><a href="/#faq">よくある質問</a></li>
                     </ul>
-                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a>
+                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="デジタル寺子屋に無料で入門する（会員サイト）"><span class="nav-member-name">寺子屋に入門</span><span class="nav-member-free">無料</span></a>
                     <a href="https://lin.ee/WACibGu" class="nav-line-btn" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
                 </div>
-                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a><script>/* 会員サイトにログインしている人には「無料」の札を出さない（2026-12-07）。印（tl_member）が無くても会員サイトに直接たずねる */(function(){function m(){document.querySelectorAll(".nav-member-free").forEach(function(e){e.remove()});document.querySelectorAll(".nav-member-btn,.nav-member-mobile").forEach(function(e){e.setAttribute("aria-label","会員サイト")})}if(/(?:^|; )tl_member=1/.test(document.cookie)){m();return}try{fetch("https://members.teraco-labo.com/api/me",{credentials:"include"}).then(function(r){return r.json()}).then(function(d){if(d&&d.member)m()}).catch(function(){})}catch(e){}})();</script>
-                <button
-                    class="mobile-menu-toggle"
-                    id="menu-toggle"
-                    aria-label="メニューを開く"
-                    aria-expanded="false"
-                    aria-controls="nav-wrap"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="デジタル寺子屋に無料で入門する（会員サイト）"><span class="nav-member-name">寺子屋に入門</span><span class="nav-member-free">無料</span></a>
+                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-wrap"><span></span><span></span><span></span></button>
             </div>
         </nav>
     </header>
@@ -224,40 +215,41 @@
 
     </main>
 
-    <footer class="access-footer">
+    <footer class="access-footer" id="access">
         <div class="container">
-            <div class="access-grid reveal">
+            <div class="access-grid">
                 <div>
                     <h2 class="access-heading">無料見学・ご相談、いつでもどうぞ。</h2>
                     <div class="access-info">
-                        <a href="https://maps.google.com/?q=宮崎県西都市大字三宅9437-9" target="_blank" rel="noopener">宮崎県西都市大字三宅9437-9（駐車場あり）</a>
-                        <span>電話 <a href="tel:090-6738-1469">090-6738-1469</a>｜メール <a href="mailto:fujisaki@teraco-labo.com">fujisaki@teraco-labo.com</a></span>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E8%A5%BF%E9%83%BD%E5%B8%82%E5%A4%A7%E5%AD%97%E4%B8%89%E5%AE%859437-9" target="_blank" rel="noopener">宮崎県西都市大字三宅9437-9（駐車場あり）</a>
+                        <a class="access-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E8%A5%BF%E9%83%BD%E5%B8%82%E5%A4%A7%E5%AD%97%E4%B8%89%E5%AE%859437-9" target="_blank" rel="noopener">Googleマップで道順を見る</a>
+                        <span>電話 <a href="tel:090-6738-1469">090-6738-1469</a>（平日 10:00〜18:00）</span>
+                        <span>メール <a href="mailto:fujisaki@teraco-labo.com">fujisaki@teraco-labo.com</a></span>
                     </div>
                     <div class="access-actions">
                         <a href="https://lin.ee/WACibGu" class="btn-line-footer" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談する</a>
-                        <a href="contact.html" class="btn-outline-footer">お問い合わせフォーム</a>
+                        <a href="/contact.html" class="btn-outline-footer">お問い合わせフォーム</a>
                     </div>
                 </div>
                 <div class="access-qr">
-                    <img src="images/line-qr-labo.png" alt="LINE QRコード" width="110" height="110" loading="lazy">
+                    <img src="/images/line-qr.png" alt="LINE QRコード" width="110" height="110">
                     <span>QRからLINE友だち追加</span>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <span>&copy; 2025 TERACOLABO. All rights reserved.</span>
-                <a href="https://teraco-labo.github.io/line-outou/" class="footer-library-link" target="_blank" rel="noopener">てらこ図書館</a>
-            </div>
+            <nav class="ft-map" aria-label="ページの一覧">
+                <div><h3>教室に通う</h3><ul><li><a href="/taiken.html">無料体験会</a></li><li><a href="/smartphone.html">スマホ・タブレット教室</a></li><li><a href="/ai.html">パソコンAI教室</a></li><li><a href="/lesson.html">個人レッスン</a></li><li><a href="/map.html">地図と駐車場</a></li></ul></div>
+                <div><h3>家で学ぶ</h3><ul><li><a href="https://members.teraco-labo.com/">寺子屋に入門（無料）</a></li><li><a href="https://teraco-labo.github.io/line-outou/" target="_blank" rel="noopener">てらこ図書館</a></li><li><a href="https://www.youtube.com/@teracosensei" target="_blank" rel="noopener">YouTube てらこ先生</a></li></ul></div>
+                <div><h3>学校・法人・行政の方</h3><ul><li><a href="/kit.html">AI講座 教材キット</a></li><li><a href="/instructor.html">研修・講師派遣</a></li><li><a href="/video.html">映像制作・ドローン</a></li></ul></div>
+                <div><h3>ご案内</h3><ul><li><a href="/pwa-reserve/">生徒さんの講座予約</a></li><li><a href="/contact.html">お問い合わせ</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li><li><a href="/tokusho.html">特定商取引法に基づく表記</a></li></ul></div>
+            </nav>
+            <div class="footer-bottom"><span>スマホ教室てらこは、TERACOLABO が運営しています。&copy; 2026 TERACOLABO</span></div>
         </div>
     </footer>
 
     <div class="sticky-cta" role="group" aria-label="お問い合わせ手段">
-        <a href="tel:090-6738-1469" class="sticky-btn sticky-btn-phone" aria-label="電話で問い合わせ：090-6738-1469">
-            電話する
-        </a>
-        <a href="https://lin.ee/WACibGu" class="sticky-btn sticky-btn-line" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">
-            LINEで相談
-        </a>
+        <a href="tel:090-6738-1469" class="sticky-btn sticky-btn-phone" aria-label="電話で問い合わせ：090-6738-1469">電話する</a>
+        <a href="https://lin.ee/WACibGu" class="sticky-btn sticky-btn-line" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
+        <a href="/taiken.html" class="sticky-btn sticky-btn-taiken">無料体験会</a>
     </div>
 
     <script>

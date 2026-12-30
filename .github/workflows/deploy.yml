@@ -29,20 +29,20 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
         
-      - name: Prepare deployment
+      - name: 上下の欄が全ページでそろっているか
+        run: python3 tools/build_common.py --check
+
+      # 2026-12-29：お客さんに見せないもの（裏のプログラム・作業の記録・昔の試作）は公開しない。リポジトリには残る
+      - name: 公開するものだけを集める
         run: |
-          echo "Deploying fresh copy of all files..."
-          echo "Deployment timestamp: $(date)" > deployment_info.txt
-          echo "Commit SHA: ${{ github.sha }}" >> deployment_info.txt
-          echo "Cache-Bust: $(date +%s)" >> deployment_info.txt
-          TIMESTAMP=$(date +%s)
-          echo "Added cache-busting timestamp: $TIMESTAMP"
-          ls -la
-        
+          mkdir _site
+          rsync -a --exclude-from=.publish-exclude ./ _site/
+          test ! -e _site/pwa-reserve/gas && test -f _site/index.html && test -f _site/CNAME && test -f _site/pwa-reserve/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
           retention-days: 1
           
       # 2026-11-24：書き出した直後は GitHub の一覧にまだ載らず「No artifacts named github-pages」で失敗したため、少し待ってから公開する

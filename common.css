@@ -1,0 +1,49 @@
+/* 全ページ共通の上の欄・下の欄・体験会の札（2026-12-29）。上下の欄の中身は tools/build_common.py が入れる */
+.nav-member-btn,.nav-member-mobile{background:var(--forest)!important;color:#fff!important}
+.nav-member-btn:hover{background:var(--forest-dark)!important}
+.nav-member-btn .nav-member-free,.nav-member-mobile .nav-member-free{background:#fff!important;color:var(--forest)!important}
+@media(max-width:430px){.nav-member-mobile{padding:.4rem .62rem!important;font-size:.78rem!important;margin-right:2px!important}header .logo img{width:138px!important;height:auto!important}}
+@media(min-width:1001px) and (max-width:1180px){.nav-menu a{font-size:.86rem}}
+@media(min-width:1001px) and (max-width:1100px){header .logo img{width:132px!important;height:auto!important}header .nav-menu{gap:10px!important}header .nav-menu a{font-size:.82rem!important;padding-left:0!important;padding-right:0!important}header .nav-member-btn,header .nav-line-btn{padding-left:.8rem!important;padding-right:.8rem!important;margin-left:0!important;margin-right:.3rem!important;font-size:.82rem!important}}
+
+/* 下の欄：行き先の一覧 */
+.access-footer .ft-map{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;margin:44px 0 28px;padding:32px 0 0!important;border-top:1px solid rgba(255,255,255,.14)}
+.ft-map h3{font-size:15px;font-weight:700;color:#fff;margin:0 0 6px}
+.ft-map ul{list-style:none;margin:0;padding:0}
+.ft-map a{display:inline-block;padding:6px 0;font-size:15px;line-height:1.5;color:var(--footer-sub,#c4cec7)!important;text-decoration:none!important}
+.ft-map a:hover{color:#fff!important;text-decoration:underline!important}
+.ft-map a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.access-footer .footer-bottom{justify-content:center}
+@media(max-width:768px){.access-footer .ft-map{grid-template-columns:1fr 1fr;gap:26px 18px;text-align:left}.ft-map a{padding:9px 0}}
+
+/* 下の帯（スマホ）：3つ */
+.sticky-btn-taiken{background:var(--forest)!important;color:#fff!important}
+@media(max-width:768px){.sticky-cta .sticky-btn{font-size:15px;padding-left:4px;padding-right:4px;white-space:nowrap}}
+
+/* 体験会の日にち */
+.tk-date{display:flex;align-items:baseline;margin:0;color:var(--tl-text,#2b2823);line-height:1.1;white-space:nowrap}
+.tk-date b{font-size:46px;font-weight:700;letter-spacing:-.02em}.tk-date span{font-size:18px;font-weight:700;margin:0 4px 0 2px}
+.tk-times{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tk-times li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;color:var(--tl-text,#2b2823)}
+.tk-times b{min-width:3.1em;font-size:20px;font-variant-numeric:tabular-nums}
+.tk-times span{padding:2px 14px;border-radius:6px}
+.tk-times .sp span{background:#fbe6c6}.tk-times .pc span{background:#d3ecf7}      /* 料金表・時間割と同じ色分け */
+.tk-wait{margin:0;font-size:16px;color:var(--body-text,#5a554c)}
+
+/* トップの案内 */
+.tk-band{background:#fff;border-bottom:1px solid var(--tl-border,#eae4d8);padding:34px 0}
+.tk-band .container{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px 52px;align-items:center}
+.tk-band h2{font-family:var(--font-serif);font-size:25px;line-height:1.5;margin:0 0 4px;color:var(--tl-text,#2b2823)}
+.tk-band .tk-lead{margin:0;font-size:16px;line-height:1.8;color:var(--body-text,#5a554c)}
+.tk-next{display:flex;align-items:center;gap:30px;min-height:66px;padding-left:36px;border-left:1px solid var(--tl-border,#eae4d8)}
+.tk-band .tk-go{white-space:nowrap}
+@media(max-width:1000px){.tk-band .container{grid-template-columns:1fr auto}.tk-band .tk-text{grid-column:1/-1}.tk-next{padding-left:0;border:0}}
+@media(max-width:600px){.tk-band .container{grid-template-columns:1fr}.tk-next{gap:22px;justify-content:space-between}.tk-date b{font-size:40px}.tk-band .tk-go{text-align:center}}
+
+/* 下の欄の地図（前はトップだけだった） */
+.access-map{margin:10px 0 6px;max-width:520px}.access-map img{width:100%;height:auto;border-radius:12px;background:#fff;display:block}
+.access-map figcaption{margin-top:8px;font-size:14px;line-height:1.8;color:#e8eee9}.access-map figcaption b{display:block;color:#fff}
+.access-info .access-map-link{color:#fff!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.access-footer .access-info{font-size:15px}
+.tk-band.soft{background:var(--cream);border-top:1px solid var(--tl-border,#eae4d8)}
+.price-note a{color:var(--forest);font-weight:700}

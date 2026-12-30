@@ -36,41 +36,35 @@
 
     <link rel="stylesheet" href="theme-warm.css">
 <link rel="stylesheet" href="/logo-k4.css">
+<link rel="stylesheet" href="/common.css">
+<script src="/site.js" defer></script>
+<style>.cf-opt{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:5px;background:#ece6d8;color:#5a554c;font-size:14px;font-weight:700}
+.cf-taiken{text-decoration:none;display:block;margin:0 0 32px;padding:18px 24px;border-radius:12px;background:var(--band);color:var(--tl-text);font-size:17px;line-height:1.8}.cf-taiken b{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.form-container .form-row{grid-template-columns:1fr}}</style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
 
     <header>
-        <nav>
+        <nav aria-label="メインメニュー">
             <div class="container">
                 <div class="logo">
-                    <a href="index.html" aria-label="TERACOLABO トップページへ">
-                        <img src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO ロゴ">
-                    </a>
+                    <a href="/" aria-label="TERACOLABO トップページへ"><img src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO ロゴ"></a>
                 </div>
                 <div class="nav-wrap" id="nav-wrap">
-                    <ul class="nav-menu" id="nav-menu" role="menubar">
-                        <li role="none"><a href="index.html#services" role="menuitem">教室のご案内</a></li>
-                        <li role="none"><a href="instructor.html" role="menuitem">法人・行政の方</a></li>
-                        <li role="none"><a href="lesson.html" role="menuitem">個人レッスン</a></li>
-                        <li role="none"><a href="index.html#about" role="menuitem">代表紹介</a></li>
-                        <li role="none"><a href="index.html#faq" role="menuitem">よくある質問</a></li>
+                    <ul class="nav-menu" id="nav-menu">
+                        <li><a href="/taiken.html">無料体験会</a></li>
+                        <li><a href="/#services">教室と料金</a></li>
+                        <li><a href="/lesson.html">個人レッスン</a></li>
+                        <li><a href="/#business">法人・行政の方</a></li>
+                        <li><a href="/#about">代表紹介</a></li>
+                        <li><a href="/#faq">よくある質問</a></li>
                     </ul>
-                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a>
+                    <a href="https://members.teraco-labo.com/" class="nav-member-btn" aria-label="デジタル寺子屋に無料で入門する（会員サイト）"><span class="nav-member-name">寺子屋に入門</span><span class="nav-member-free">無料</span></a>
                     <a href="https://lin.ee/WACibGu" class="nav-line-btn" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
                 </div>
-                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="無料会員サイト（オンラインで学ぶ）">会員サイト<span class="nav-member-free">無料</span></a><script>/* 会員サイトにログインしている人には「無料」の札を出さない（2026-12-07）。印（tl_member）が無くても会員サイトに直接たずねる */(function(){function m(){document.querySelectorAll(".nav-member-free").forEach(function(e){e.remove()});document.querySelectorAll(".nav-member-btn,.nav-member-mobile").forEach(function(e){e.setAttribute("aria-label","会員サイト")})}if(/(?:^|; )tl_member=1/.test(document.cookie)){m();return}try{fetch("https://members.teraco-labo.com/api/me",{credentials:"include"}).then(function(r){return r.json()}).then(function(d){if(d&&d.member)m()}).catch(function(){})}catch(e){}})();</script>
-                <button
-                    class="mobile-menu-toggle"
-                    id="menu-toggle"
-                    aria-label="メニューを開く"
-                    aria-expanded="false"
-                    aria-controls="nav-wrap"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                <a href="https://members.teraco-labo.com/" class="nav-member-mobile" aria-label="デジタル寺子屋に無料で入門する（会員サイト）"><span class="nav-member-name">寺子屋に入門</span><span class="nav-member-free">無料</span></a>
+                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-wrap"><span></span><span></span><span></span></button>
             </div>
         </nav>
     </header>
@@ -81,7 +75,7 @@
                 <div class="page-hero-inner reveal" style="padding-bottom:20px;">
                     <p class="page-eyebrow">お問い合わせ</p>
                     <h1 class="page-title">お問い合わせフォーム</h1>
-                    <p class="page-lead">TERACOLABOのサービスについてお気軽にお問い合わせください。<br>24時間以内にご連絡いたします。</p>
+                    <p class="page-lead">TERACOLABOのサービスについてお気軽にお問い合わせください。<br>平日 10:00〜18:00 に、順番にご連絡します。</p>
                 </div>
             </div>
         </div>
@@ -89,21 +83,22 @@
         <section class="tl-section bg-white">
             <div class="container">
                 <div class="form-container reveal">
+                    <a class="cf-taiken" href="/taiken.html">教室が気になっている方は、<b>無料体験会のお申し込み</b>へどうぞ。</a>
                     <form id="contactForm">
                         <!-- 基本情報 -->
                         <div class="form-group">
                             <label for="name" class="form-label">お名前<span class="required">*</span></label>
-                            <input type="text" id="name" name="name" class="form-input" required>
+                            <input type="text" id="name" name="name" class="form-input" autocomplete="name" required>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="phone" class="form-label">電話番号<span class="required">*</span></label>
-                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="090-1234-5678" required>
+                                <input type="tel" id="phone" name="phone" class="form-input" autocomplete="tel" required>
                             </div>
                             <div class="form-group">
-                                <label for="email" class="form-label">メールアドレス<span class="required">*</span></label>
-                                <input type="email" id="email" name="email" class="form-input" required>
+                                <label for="email" class="form-label">メールアドレス<span class="cf-opt">なくても大丈夫</span></label>
+                                <input type="email" id="email" name="email" class="form-input" autocomplete="email">
                             </div>
                         </div>
 
@@ -365,27 +360,21 @@
 
                         <!-- 希望日程 -->
                         <div class="form-group">
-                            <label for="preferred-date" class="form-label">ご希望日程</label>
+                            <label for="preferred-date" class="form-label">ご希望の日<span class="cf-opt">なくても大丈夫</span></label>
                             <input type="date" id="preferred-date" name="preferred-date" class="form-input">
                         </div>
 
                         <!-- 詳細・要望 -->
                         <div class="form-group">
-                            <label for="message" class="form-label">お問い合わせ内容<span class="required">*</span></label>
-                            <textarea id="message" name="message" class="form-textarea" placeholder="上記で選択した内容が自動で入力されます。追加でご質問やご要望があればご記入ください。" required readonly style="background:var(--cream);"></textarea>
-                            <div style="margin-top:0.5rem;">
-                                <label for="user-message" class="form-label" style="font-size:0.9rem;margin-bottom:0.3rem;">追加のご質問・ご要望</label>
-                                <textarea id="user-message" class="form-textarea" placeholder="追加でご質問やご要望がございましたら、こちらにお書きください。" style="min-height:80px;"></textarea>
-                            </div>
+                            <label for="user-message" class="form-label">ご質問・ご要望</label>
+                            <textarea id="user-message" class="form-textarea" placeholder="困っていること、聞いてみたいことをそのままお書きください。"></textarea>
+                            <input type="hidden" id="message" name="message"><!-- 上でえらんだ内容を自動でまとめて送る -->
                         </div>
 
                         <button type="submit" class="submit-button" id="submitBtn">
                             お問い合わせを送信
                         </button>
 
-                        <p style="text-align:center;margin-top:1rem;color:#a94442;font-size:0.9rem;line-height:1.4;">
-                            数時間経っても確認メールが届かない場合は、再度お申し込みいただくか直接お電話ください。
-                        </p>
                     </form>
 
                     <div id="responseMessage"></div>
@@ -401,40 +390,45 @@
         </section>
     </main>
 
-    <footer class="access-footer">
+    <footer class="access-footer" id="access">
         <div class="container">
-            <div class="access-grid reveal">
+            <div class="access-grid">
                 <div>
                     <h2 class="access-heading">無料見学・ご相談、いつでもどうぞ。</h2>
                     <div class="access-info">
-                        <a href="https://maps.google.com/?q=宮崎県西都市大字三宅9437-9" target="_blank" rel="noopener">宮崎県西都市大字三宅9437-9（駐車場あり）</a>
-                        <span>電話 <a href="tel:090-6738-1469">090-6738-1469</a>｜メール <a href="mailto:fujisaki@teraco-labo.com">fujisaki@teraco-labo.com</a></span>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E8%A5%BF%E9%83%BD%E5%B8%82%E5%A4%A7%E5%AD%97%E4%B8%89%E5%AE%859437-9" target="_blank" rel="noopener">宮崎県西都市大字三宅9437-9（駐車場あり）</a>
+                        <figure class="access-map">
+                            <img src="/images/parking-map.png" alt="教室と駐車場の地図。教室の隣が駐車場です" loading="lazy">
+                            <figcaption><b>駐車場は教室の隣、砂利の空き地です。</b>教室の正面には停めないでください。</figcaption>
+                        </figure>
+                        <a class="access-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E8%A5%BF%E9%83%BD%E5%B8%82%E5%A4%A7%E5%AD%97%E4%B8%89%E5%AE%859437-9" target="_blank" rel="noopener">Googleマップで道順を見る</a>
+                        <span>電話 <a href="tel:090-6738-1469">090-6738-1469</a>（平日 10:00〜18:00）</span>
+                        <span>メール <a href="mailto:fujisaki@teraco-labo.com">fujisaki@teraco-labo.com</a></span>
                     </div>
                     <div class="access-actions">
                         <a href="https://lin.ee/WACibGu" class="btn-line-footer" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談する</a>
-                        <a href="contact.html" class="btn-outline-footer">お問い合わせフォーム</a>
+                        <a href="/contact.html" class="btn-outline-footer">お問い合わせフォーム</a>
                     </div>
                 </div>
                 <div class="access-qr">
-                    <img src="images/line-qr.png" alt="LINE QRコード" width="110" height="110" loading="lazy">
+                    <img src="/images/line-qr.png" alt="LINE QRコード" width="110" height="110">
                     <span>QRからLINE友だち追加</span>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <span>&copy; 2025 TERACOLABO. All rights reserved.</span>
-                <a href="https://teraco-labo.github.io/line-outou/" class="footer-library-link" target="_blank" rel="noopener">てらこ図書館</a>
-            </div>
+            <nav class="ft-map" aria-label="ページの一覧">
+                <div><h3>教室に通う</h3><ul><li><a href="/taiken.html">無料体験会</a></li><li><a href="/smartphone.html">スマホ・タブレット教室</a></li><li><a href="/ai.html">パソコンAI教室</a></li><li><a href="/lesson.html">個人レッスン</a></li><li><a href="/map.html">地図と駐車場</a></li></ul></div>
+                <div><h3>家で学ぶ</h3><ul><li><a href="https://members.teraco-labo.com/">寺子屋に入門（無料）</a></li><li><a href="https://teraco-labo.github.io/line-outou/" target="_blank" rel="noopener">てらこ図書館</a></li><li><a href="https://www.youtube.com/@teracosensei" target="_blank" rel="noopener">YouTube てらこ先生</a></li></ul></div>
+                <div><h3>学校・法人・行政の方</h3><ul><li><a href="/kit.html">AI講座 教材キット</a></li><li><a href="/instructor.html">研修・講師派遣</a></li><li><a href="/video.html">映像制作・ドローン</a></li></ul></div>
+                <div><h3>ご案内</h3><ul><li><a href="/pwa-reserve/">生徒さんの講座予約</a></li><li><a href="/contact.html">お問い合わせ</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li><li><a href="/tokusho.html">特定商取引法に基づく表記</a></li></ul></div>
+            </nav>
+            <div class="footer-bottom"><span>スマホ教室てらこは、TERACOLABO が運営しています。&copy; 2026 TERACOLABO</span></div>
         </div>
     </footer>
 
     <div class="sticky-cta" role="group" aria-label="お問い合わせ手段">
-        <a href="tel:090-6738-1469" class="sticky-btn sticky-btn-phone" aria-label="電話で問い合わせ：090-6738-1469">
-            電話する
-        </a>
-        <a href="https://lin.ee/WACibGu" class="sticky-btn sticky-btn-line" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">
-            LINEで相談
-        </a>
+        <a href="tel:090-6738-1469" class="sticky-btn sticky-btn-phone" aria-label="電話で問い合わせ：090-6738-1469">電話する</a>
+        <a href="https://lin.ee/WACibGu" class="sticky-btn sticky-btn-line" target="_blank" rel="noopener" aria-label="LINEで相談する（外部リンク）">LINEで相談</a>
+        <a href="/taiken.html" class="sticky-btn sticky-btn-taiken">無料体験会</a>
     </div>
 
     <script>
@@ -443,7 +437,6 @@
             emailjs.init({
                 publicKey: "zcA2Cp6c3OstOeY5o"
             });
-            console.log("EmailJS初期化完了");
         })();
 
         // フォーム入力の自動集約機能
@@ -684,11 +677,7 @@
             const formElement = new FormData(this);
             const data = Object.fromEntries(formElement.entries());
 
-            // デバッグ：フォームデータの確認
-            console.log('フォームから取得したrawデータ:', data);
-            console.log('data.service:', data.service);
-            console.log('data.preferred-date:', data['preferred-date']);
-            console.log('data.message:', data.message);
+
 
             try {
                 // Loading state
@@ -709,26 +698,23 @@
                     name: data.name,
                     email: data.email,
                     phone: data.phone,
-                    message: data.message, // すべての情報が集約済み
+                    message: data.message || '（内容なし）', // すべての情報が集約済み
                     submission_date: new Date().toLocaleString('ja-JP')
                 };
 
-                console.log('送信データ詳細:', emailData);
 
                 // 新しいテンプレートで送信
-                console.log('管理者メール送信開始...');
                 const EMAIL_SERVICE_ID = window.EMAILJS_SERVICE_ID || 'TERACO_Gmail';
                 await emailjs.send(EMAIL_SERVICE_ID, 'template_5p9czck', emailData);
-                console.log('管理者メール送信成功');
 
-                console.log('ユーザーメール送信開始...');
-                await emailjs.send(EMAIL_SERVICE_ID, 'template_xmm6v7c', emailData);
-                console.log('ユーザーメール送信成功');
+                // 確認メールはアドレスがある方だけ。こちらが失敗しても、問い合わせ自体は届いている
+                if (emailData.email) await emailjs.send(EMAIL_SERVICE_ID, 'template_xmm6v7c', emailData).catch(function () {});
+                if (window.teracoTrack) teracoTrack('contact_send', data.service);
 
                 // 成功メッセージを表示
                 responseMessage.innerHTML = `
                     <div class="success-message">
-                        お問い合わせありがとうございます。確認メールをお送りしました。24時間以内にご連絡いたします。
+                        お問い合わせを受け付けました。平日 10:00〜18:00 に、順番にご連絡します。
                     </div>
                 `;
 
