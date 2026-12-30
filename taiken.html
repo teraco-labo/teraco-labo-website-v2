@@ -64,7 +64,7 @@
 .tk-form input:focus-visible,.tk-form textarea:focus-visible,.tk-opt:focus-within{outline:3px solid #9cc2a8;outline-offset:1px;border-color:var(--forest)}
 .tk-opts{display:grid;gap:10px}.tk-opts.row{grid-template-columns:repeat(2,1fr)}
 .tk-opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 18px;border:1.5px solid #cfc6b2;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer}
-.tk-opt input{width:24px;height:24px;flex:none;accent-color:var(--forest)}.tk-opt:has(input:checked){border-color:var(--forest);background:#eef4ee}
+.tk-opt input{width:24px;height:24px;flex:none;accent-color:var(--forest)}.tk-opt.full{color:#6b6558;background:#f3f0e8;cursor:default}.tk-opt em{margin-left:auto;font-style:normal;font-size:16px}.tk-opt:has(input:checked){border-color:var(--forest);background:#eef4ee}
 .tk-send{width:100%;min-height:66px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
 .tk-send:hover{background:var(--forest-dark)}.tk-send:disabled{opacity:.6;cursor:default}.tk-send:focus-visible{outline:3px solid #9cc2a8;outline-offset:3px}
 .tk-msg{margin:18px 0 0;font-size:17px;line-height:1.85}.tk-msg.ng{color:#a33d2c;font-weight:700}
@@ -272,16 +272,30 @@
     }());
     </script>
     <script>
-    /* 体験会の申し込み：お問い合わせフォームと同じ仕組み（EmailJS）で、先生にメールで届く */
+    /* 体験会の申し込み：①予約アプリに名前を入れる（定員8人） ②先生にメールで届く（EmailJS）
+       ①がうまくいかないときも②は送り、メールに「カレンダーは未確認」と書く。申し込みをこぼさないため */
+    function tkReserve(name, day, time) {
+        if (!day || !window.TK_API) return Promise.resolve(null);
+        var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 25000);
+        return fetch(window.TK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: c.signal,
+            body: JSON.stringify({ action: 'trial_apply', name: name, day: day, time: time }) })
+            .then(function (r) { return r.json(); }).catch(function () { return null; }).finally(function () { clearTimeout(t); });
+    }
     document.getElementById('tk-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         var f = this, btn = document.getElementById('tk-send'), msg = document.getElementById('tk-msg');
         if (f.website.value) return;
-        var when = (f.querySelector('input[name=when]:checked') || {}).value;
+        var pick = f.querySelector('input[name=when]:checked'), when = pick && pick.value;
         if (!when) { msg.className = 'tk-msg ng'; msg.textContent = '参加したい回をえらんでください。日程が出ないときは、お電話でお申し込みください。'; return; }
         btn.disabled = true; btn.textContent = '送っています'; msg.className = 'tk-msg'; msg.textContent = '';
+        var day = pick.getAttribute('data-day'), res = await tkReserve(f.name.value.trim(), day, pick.getAttribute('data-time'));
+        if (res && res.full) {
+            btn.disabled = false; btn.textContent = 'この内容で申し込む'; msg.className = 'tk-msg ng';
+            msg.textContent = 'この回は、いま満席になりました。ほかの回をえらんでください。'; window.tkFull(pick); return;
+        }
+        var cal = !day ? '' : res && res.ok ? '\nカレンダー: 入りました（この回は' + res.count + '人）' : '\nカレンダー: 自動で入ったか確かめられませんでした。予定を見て、無ければお名前を足してください。';
         var d = { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), submission_date: new Date().toLocaleString('ja-JP'),
-            message: '■無料体験会のお申し込み\n参加したい回: ' + when + (f.note.value.trim() ? '\n\n■知っておいてほしいこと:\n' + f.note.value.trim() : '') };
+            message: '■無料体験会のお申し込み\n参加したい回: ' + when + cal + (f.note.value.trim() ? '\n\n■知っておいてほしいこと:\n' + f.note.value.trim() : '') };
         var S = window.EMAILJS_SERVICE_ID || 'TERACO_Gmail', key = { publicKey: 'zcA2Cp6c3OstOeY5o' };
         try {
             await emailjs.send(S, 'template_5p9czck', d, key);
@@ -289,7 +303,7 @@
             btn.disabled = false; btn.textContent = 'この内容で申し込む'; msg.className = 'tk-msg ng';
             msg.textContent = '送れませんでした。お手数ですが、お電話（090-6738-1469）でお申し込みください。'; return;
         }
-        if (d.email) emailjs.send(S, 'template_xmm6v7c', d, key).catch(function () {});
+        if (d.email) emailjs.send(S, 'template_xmm6v7c', Object.assign({}, d, { message: d.message.replace(cal, '') }), key).catch(function () {});
         if (window.teracoTrack) teracoTrack('taiken_apply', '体験会ページ');
         var box = document.getElementById('tk-box'), w = document.createElement('div'); w.className = 'tk-done'; w.tabIndex = -1;
         w.innerHTML = '<h3>お申し込みを受け付けました</h3><p><b></b></p><p>確認のため、お電話でご連絡します。</p>';

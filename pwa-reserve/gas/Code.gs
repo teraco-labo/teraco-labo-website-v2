@@ -1,4 +1,4 @@
-// TERACO予約システム v62（定期予約：予約の確認画面で本人がチェック→講座カレンダーを確定・公開したときに翌月分を自動で入れる。2026-11-27）← v61（教室の箱：水・金のグループ講座は0人でも予定を置き、題名の頭に人数。2026-10-28）← v52（お休みを「欠席:氏名」で残す batch_absent）← v51 (LINEお知らせ: LIFFの本人確認・予約/取消のプッシュ・月200通の見張り) ← v50 (新デザイン用に next_data / schedule_get / schedule_set を追加。既存の処理は変更なし。分数はコース名の「(45分)」を優先)
+// TERACO予約システム v63（体験会：サイトの申し込みを受けて予定に名前を入れる trial_apply・残りの席数 trial_slots・体験会も人数つきで0人でも予定を残す。2026-12-30）← v62（定期予約：予約の確認画面で本人がチェック→講座カレンダーを確定・公開したときに翌月分を自動で入れる。2026-11-27）← v61（教室の箱：水・金のグループ講座は0人でも予定を置き、題名の頭に人数。2026-10-28）← v52（お休みを「欠席:氏名」で残す batch_absent）← v51 (LINEお知らせ: LIFFの本人確認・予約/取消のプッシュ・月200通の見張り) ← v50 (新デザイン用に next_data / schedule_get / schedule_set を追加。既存の処理は変更なし。分数はコース名の「(45分)」を優先)
 
 var CONFIG = {
   TIMEZONE: 'Asia/Tokyo',
@@ -133,9 +133,10 @@ function getAdminStudents_(passcode) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   var action = p.action || 'overview';
-  if (action === 'version') return jsonOut({ok: true, version: 'v62', timestamp: new Date().toISOString()});
+  if (action === 'version') return jsonOut({ok: true, version: 'v63', timestamp: new Date().toISOString()});
   if (action === 'overview') return jsonOut(getOverview(p.name || '', Number(p.days) || CONFIG.OVERVIEW_DAYS));
   if (action === 'schedule_get') return jsonOut({ ok: true, schedule: getSchedule_() });
+  if (action === 'trial_slots') return jsonOut(trialSlots_());
   if (action === 'admin_summary') return jsonOut(getAdminSummary(p.passcode));
   if (action === 'admin_students') return jsonOut(getAdminStudents_(p.passcode));
   if (action === 'attendance_history') return jsonOut(getAttendanceHistory(p.passcode, p.name || '', p.email || '', Number(p.months) || 3));
@@ -320,6 +321,7 @@ function doPost(e) {
   if (body.action === 'overview') return jsonOut(getOverview(body.name || '', Number(body.days) || CONFIG.OVERVIEW_DAYS, body.email || ''));
   if (body.action === 'next_data') return jsonOut(getNextData(body.name || '', Number(body.days) || 75, body.email || ''));
   if (body.action === 'schedule_get') return jsonOut({ ok: true, schedule: getSchedule_() });
+  if (body.action === 'trial_apply') return jsonOut(trialApply_(body));
   if (body.action === 'schedule_set') return jsonOut(setSchedule_(body.passcode, body.schedule));
   if (body.action === 'admin_merge_duplicates') return jsonOut(mergeDuplicateLessons_(body.passcode, body.start || '', body.end || '', !!body.dry));
   if (body.action === 'admin_students') return jsonOut(getAdminStudents_(body.passcode));
@@ -716,14 +718,16 @@ function hasName(desc, userName) {
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].trim();
     if (line.indexOf(ABSENT_PREFIX) === 0) continue;
+    if (isNoteLine_(line)) continue;
     if (line && (normalize(line) === search || normalize(line).indexOf(search) >= 0)) return true;
   }
   return false;
 }
 function addName(desc, userName, email) {
-  var lines = desc.split('\n'), names = [], search = normalize(userName);
+  var lines = desc.split('\n'), names = [], notes = [], search = normalize(userName);
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].trim();
+    if (line && isNoteLine_(line)) { notes.push(line); continue; }
     if (line && !isJunkLine(line)) names.push(line);
   }
   if (!names.some(function(n) { return normalize(n) === search; })) {
@@ -732,13 +736,14 @@ function addName(desc, userName, email) {
       names.push('email:' + userName + ':' + String(email).trim());
     }
   }
-  return names.join('\n');
+  return names.join('\n') + (notes.length ? '\n\n' + notes.join('\n') : '');
 }
 function removeName(desc, userName) {
-  var lines = desc.split('\n'), result = [], search = normalize(userName);
+  var lines = desc.split('\n'), result = [], notes = [], search = normalize(userName);
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].trim();
     if (!line) continue;
+    if (isNoteLine_(line)) { notes.push(line); continue; }
     if (isJunkLine(line)) continue;
     if (normalize(line) === search) continue;
     if (line.indexOf('email:') === 0) {
@@ -747,14 +752,26 @@ function removeName(desc, userName) {
     }
     result.push(line);
   }
-  return result.join('\n');
+  return result.join('\n') + (notes.length ? '\n\n' + notes.join('\n') : '');
 }
 // 欠席の印（2026-10-23 藤崎さん「予定に入っていて欠席した人は、名前を残して欠席と書いておくといい。まっさらに消えるといたのかいなかったのか分からない」）
 //   説明欄の「欠席:氏名」の行。予約している人には数えない（人数・本人の予約一覧にも出ない）
 var ABSENT_PREFIX = '欠席:';
 function isJunkLine(line) {
   var lower = line.toLowerCase();
-  return lower.indexOf('namekey') >= 0 || line.indexOf('予約者') >= 0 || line === '---' || line.indexOf('email:') === 0 || line.indexOf(ABSENT_PREFIX) === 0;
+  return lower.indexOf('namekey') >= 0 || line.indexOf('予約者') >= 0 || line === '---' || line.indexOf('email:') === 0 || line.indexOf(ABSENT_PREFIX) === 0 || isNoteLine_(line);
+}
+// 説明欄のメモの行（人の名前ではない行）。人数に数えない・名前の付け外しでも消さない
+// 2026-12-18 応用B の説明欄の「公民館講座から「年賀状を作ろう」をやろう」を1人と数え、2人の回が「3人」になった
+//   藤崎さん「そういう間違いがないようにしてほしい」
+//   名前の行は漢字・かなだけの短い行。かぎかっこ・句読点・数字・「さん」を含む行や長い行はメモとみなす
+function isNoteLine_(line) {
+  var s = String(line || '').trim();
+  if (!s) return false;
+  if (s.length > 12) return true;
+  if (/[「」『』、。，．,.!！?？:：（）()→※#＃・\/0-9０-９]/.test(s)) return true;
+  if (s.indexOf('さん') >= 0 || s.indexOf('様') >= 0) return true;
+  return false;
 }
 function normalize(s) {
   return String(s || '').replace(/\s+/g, '').toLowerCase().replace(/﨑/g, '崎').replace(/髙/g, '高').replace(/濵/g, '浜').replace(/邊/g, '辺').replace(/邉/g, '辺').replace(/齋/g, '斎');
@@ -1079,7 +1096,10 @@ var BOX_COUNT_RE = /\s*[0-9０-９]+人$/;          // 最初の版の、題名�
 function baseTitle_(t) { return String(t || '').replace(BOX_COUNT_HEAD_RE, '').replace(BOX_COUNT_RE, ''); }
 function boxTitle_(base, n) { return n + '人 ' + base; }
 function isBoxEvent_(ev) {
-  return !!ev && !!lessonKey_(baseTitle_(ev.getTitle())) && formatDate(ev.getStartTime()) >= BOX_FROM;
+  if (!ev) return false;
+  var day = formatDate(ev.getStartTime()), t = baseTitle_(ev.getTitle());
+  if (isTrialTitle_(t)) return day >= TRIAL_BOX_FROM;   // 体験会も、人数を付けて、0人になっても予定を残す（v63）
+  return !!lessonKey_(t) && day >= BOX_FROM;
 }
 function boxCount_(ev) {
   return (ev.getDescription() || '').split('\n').filter(function(l) { return l.trim() && !isJunkLine(l.trim()); }).length;
@@ -1352,4 +1372,59 @@ function standingRun_(passcode, month, dry) {
     } catch (e) {}
   }
   return { ok: true, dry: !!dry, month: mk, people: report };
+}
+
+// =====================================================================
+// v63 追加：体験会の申し込み（2026-12-30 藤崎さん「つないで」）
+//   公式サイト https://teraco-labo.com/taiken.html のフォームから、体験会の予定の説明欄に名前を入れる。定員は CONFIG.CAPACITY（8人）。
+//   受け付けるのは、講座カレンダーに登録した「体験会」で、あす以降の回だけ。返すのは人数だけで、ほかの方の名前は返さない。
+//   電話番号などは予定に書かない（先生あてのメールで届く）。お知らせのメールもここからは送らない（サイト側が送る）
+// =====================================================================
+var TRIAL_BOX_FROM = '2027-01-01';
+function isTrialTitle_(t) { return /^(スマホ|パソコン)/.test(t) && /体験会/.test(t); }
+// 講座カレンダーの、あす以降の体験会（日付・時間の順）
+function trialList_() {
+  var sc = getSchedule_(), off = {}, today = formatDate(todayStart());
+  sc.off.forEach(function(d) { off[d] = true; });
+  return sc.events.filter(function(e) { return /体験会/.test(e.label || '') && e.day > today && !off[e.day]; }).map(function(e) {
+    var min = Number(e.min) || 45, p = String(e.day).split('-'), pc = /パソコン|PC/.test(e.label);
+    return { day: e.day, time: e.time, min: min, kind: pc ? 'パソコン' : 'スマホ', title: (pc ? 'パソコンAI' : 'スマホ') + ' 体験会(' + min + '分)',
+             start: atTime(new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])), e.time) };
+  }).sort(function(a, b) { return a.start - b.start; });
+}
+function trialSlots_() {
+  var cal = CalendarApp.getCalendarById(CONFIG.CALENDAR_ID);
+  return { ok: true, slots: trialList_().slice(0, 8).map(function(x) {
+    var ev = findEventAt(cal, x.start, x.title);
+    return { day: x.day, time: x.time, kind: x.kind, left: Math.max(0, CONFIG.CAPACITY - (ev ? boxCount_(ev) : 0)) };
+  }) };
+}
+// 名前を、説明欄の「1行＝1人」の形にそろえる（記号・敬称・12文字を超える行はメモとみなされ、人数に入らないため）
+function trialName_(raw) {
+  var s = String(raw || '').replace(/[（(].*?[）)]/g, '').replace(/[\r\n\t　]+/g, ' ').replace(/[「」『』、。，．,.!！?？:：（）()→※#＃・\/<>&0-9０-９]/g, '').replace(/(さん|様)\s*$/, '').replace(/\s+/g, ' ').trim();
+  if (s.length > 12) s = s.replace(/\s/g, '').slice(0, 12);
+  return s && !isJunkLine(s) ? s : '';
+}
+function trialApply_(body) {
+  var name = trialName_(body.name);
+  if (!name) return { ok: false, message: 'お名前を確かめてください' };
+  var x = trialList_().filter(function(t) { return t.day === body.day && t.time === body.time; })[0];
+  if (!x) return { ok: false, message: 'この回は受け付けていません' };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return { ok: false, message: 'サーバーが混み合っています' };
+  try {
+    var cal = CalendarApp.getCalendarById(CONFIG.CALENDAR_ID), ev = findEventAt(cal, x.start, x.title);
+    var desc = ev ? (ev.getDescription() || '') : '', count = ev ? boxCount_(ev) : 0;
+    var already = desc.split('\n').some(function(l) { return l.trim() && normalize(l) === normalize(name); });
+    if (already) return { ok: true, already: true, count: count, left: Math.max(0, CONFIG.CAPACITY - count) };
+    if (count >= CONFIG.CAPACITY) return { ok: false, full: true, message: 'この回は満席です' };
+    if (ev) ev.setDescription(addName(desc, name, ''));
+    else {
+      ev = cal.createEvent(x.title, x.start, new Date(x.start.getTime() + x.min * 60000), { description: name, location: CONFIG.LOCATION });
+      ev.setColor(CalendarApp.EventColor.PALE_GREEN);
+    }
+    syncBoxTitle_(ev);
+    count++;
+    return { ok: true, count: count, left: Math.max(0, CONFIG.CAPACITY - count) };
+  } finally { lock.releaseLock(); }
 }

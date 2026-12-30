@@ -77,17 +77,35 @@
       }
       if (kind === 'options') {
         all.slice(0, 3).forEach(function (x) {
-          x.list.forEach(function (s) { box.appendChild(option(x.m + '月' + x.d + '日（' + x.dow + '）' + clock(s.time) + '　' + s.kind)); });
+          x.list.forEach(function (s) { box.appendChild(option(x.m + '月' + x.d + '日（' + x.dow + '）' + clock(s.time) + '　' + s.kind, x.day, s.time)); });
         });
         box.appendChild(option('日にちが合わないので、相談したい'));
       }
     });
     document.dispatchEvent(new CustomEvent('taiken:ready'));
   }
-  function option(text) {
+  function option(text, day, time) {
     var l = el('label', 'tk-opt'), i = el('input'); i.type = 'radio'; i.name = 'when'; i.value = text; i.required = true;
+    if (day) { i.setAttribute('data-day', day); i.setAttribute('data-time', time); }
     l.appendChild(i); l.appendChild(el('span', '', text)); return l;
   }
+  /* 残りの席：予約アプリの人数を見て、うまった回を「満席」にする。読めないときは、そのまま申し込める */
+  var left = null;
+  function seats() {
+    if (!left) return;
+    document.querySelectorAll('.tk-opt input[data-day]').forEach(function (i) {
+      if (left[i.getAttribute('data-day') + ' ' + i.getAttribute('data-time')] === 0) window.tkFull(i);
+    });
+  }
+  window.tkFull = function (i) {
+    if (i.disabled) return; i.checked = false; i.disabled = true;
+    var l = i.parentNode; l.classList.add('full'); l.appendChild(el('em', '', '満席'));
+  };
+  window.TK_API = API.split('?')[0];
+  document.addEventListener('taiken:ready', seats);
+  if (document.getElementById('tk-form')) fetch(window.TK_API + '?action=trial_slots').then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.slots) return; left = {}; d.slots.forEach(function (s) { left[s.day + ' ' + s.time] = s.left; }); seats();
+  }).catch(function () {});
   var KEY = 'tk_schedule', done = false;
   function use(s, save) { done = true; show(days(s.events, s.off)); if (save) try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), s: s })); } catch (e) {} }
   try { var c = JSON.parse(sessionStorage.getItem(KEY)); if (c && Date.now() - c.t < 600e3) { use(c.s); return; } } catch (e) {}
