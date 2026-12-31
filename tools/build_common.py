@@ -34,6 +34,7 @@ def header(page):
     lab = 'aria-label="デジタル寺子屋に無料で入門する（会員サイト）"'
     return f'''<nav class="kazoku" aria-label="TERACOLABOのサイト切り替え">
         <div class="kazoku-in">
+            <img class="kazoku-l" src="/images/teracolabo-logo-k4-s.webp" width="480" height="80" alt="TERACOLABO">
             <a href="https://teraco-labo.com/" aria-current="true">スマホ教室てらこ</a>
             <a href="{EIZO}">映像制作<span>（会社・行政の方）</span></a>
         </div>
@@ -42,7 +43,7 @@ def header(page):
         <nav aria-label="メインメニュー">
             <div class="container">
                 <div class="logo">
-                    <a class="na" href="/"><img class="na-l" src="/images/teracolabo-logo-k4-s.webp" width="480" height="80" alt="TERACOLABO"><span>スマホ教室てらこ</span></a>
+                    <a class="na" href="/">スマホ教室てらこ</a>
                 </div>
                 <div class="nav-wrap" id="nav-wrap">
                     <ul class="nav-menu" id="nav-menu">

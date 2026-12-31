@@ -10,3 +10,13 @@
   .kazoku-in{padding:0}
   .kazoku a{flex:1 1 auto;padding:0 8px;font-size:13px}
 }
+/* 左はしに TERACOLABO のロゴ（名刺から来た人の目印。2026-12-31 藤崎さん）。押す所ではなく、しるし */
+.kazoku-in{align-items:center}
+.kazoku .kazoku-l{display:block;flex:none;width:132px!important;height:auto!important;max-width:none!important;margin:0 auto 0 0!important}
+@media(max-width:760px){
+  .kazoku-in{padding-left:18px}
+  .kazoku .kazoku-l{width:112px!important}
+  .kazoku a{flex:0 0 auto;padding:0 16px}
+}
+@media(max-width:560px){.kazoku a span{display:none}}
+@media(max-width:350px){.kazoku .kazoku-l{width:100px!important}.kazoku a{padding:0 9px}}
