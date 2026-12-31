@@ -847,8 +847,122 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
 </style>
 <link rel="stylesheet" href="/common.css">
 <script src="/site.js" defer></script>
+<style id="top3">
+/* 2026-12-31 トップを作り直し：余白を広く・ボタンを絞る・文字を大きく（前の形は tag hp-before-20261231） */
+.top3{margin-top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));min-height:640px;max-height:980px;display:flex;flex-direction:column;background:var(--cream)}
+.top3-text{flex:none;text-align:center;padding:clamp(34px,5.4vh,60px) 24px clamp(30px,4.6vh,48px)}
+.top3-text span{display:inline-block}
+.top3 .top3-name{font-family:var(--font-serif);font-weight:700;font-size:19px;letter-spacing:.08em;color:var(--forest)!important;line-height:1.6}
+.top3-name span+span{margin-left:.7em}
+.top3 .top3-title{font-family:var(--font-serif)!important;font-weight:700;font-size:clamp(40px,4.5vw,64px)!important;line-height:1.35!important;letter-spacing:.01em!important;color:var(--tl-text)!important;margin:10px 0 0!important}
+.top3 .top3-lead{font-size:20px;line-height:1.7;color:var(--body-text)!important;margin-top:12px}
+.top3-actions{display:flex;justify-content:center;align-items:center;gap:32px;margin-top:24px}
+.top3 a.top3-line:not(#_){color:var(--forest-dark)!important;font-weight:700;font-size:17px;text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px;padding:12px 4px}
+.top3-photo{flex:1 1 0;min-height:0;display:block;overflow:hidden}
+.top3-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+@media(max-width:768px){
+.top3{height:calc(100svh - var(--header-h) - 60px);min-height:520px}
+.top3-text{padding:30px 16px 28px}
+.top3 .top3-name{font-size:16px;letter-spacing:.04em}
+.top3-name span+span{margin-left:.4em}
+.top3 .top3-title{font-size:clamp(22px,7vw,38px)!important;line-height:1.45!important;margin-top:12px!important}
+.top3-title span,.top3-lead span{display:block!important;white-space:nowrap}
+.top3 .top3-lead{font-size:17px;margin-top:14px}
+.top3-actions{display:none}
+.top3-photo img{object-position:56% 50%}
+}
+</style>
+<style id="top3b">
+.top3 .top3-trust{font-size:16px;line-height:1.7;color:var(--forest-dark)!important;font-weight:700;margin-top:4px}
+.t3 main>section:not(.top3):not(.nyumon-band){padding-top:112px;padding-bottom:112px}
+.t3 .tl-head{margin-bottom:52px}
+.t3 .tl-title{font-size:clamp(30px,3.3vw,46px)!important;line-height:1.4!important;letter-spacing:.01em!important}
+.t3 .tl-desc,.t3 .business-head p{font-size:19px!important;line-height:1.8;color:var(--body-text)!important;margin-top:12px}
+/* 体験会 */
+.t3 .tk-band.t3-tk{border:0}
+.t3-tk .container{display:grid!important;grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:30px!important}
+.t3-tk h2{font-size:clamp(28px,3.3vw,46px)!important;line-height:1.45!important}
+.t3-tk .tk-lead{font-size:19px!important}
+.t3-tk .tk-next{border:0;padding:0;gap:52px;justify-content:center;min-height:90px}
+.t3-tk .tk-date b{font-size:84px;font-family:var(--font-serif)}.t3-tk .tk-date span{font-size:26px}
+.t3-tk .tk-times li{font-size:20px}.t3-tk .tk-times b{font-size:27px}
+.t3-tk .hero2.top3-where{margin:14px 0 0;height:auto;overflow:visible;width:min(420px,100%);text-align:left}
+.t3-tk .hero2-where{background:var(--cream)!important;margin:0!important}
+/* ご相談 */
+.t3 #voices{background:var(--cream)}
+.t3 .voice-card{padding:32px 30px;border-radius:20px;box-shadow:none;background:#fff}
+.t3 .voice-text{font-size:17px;line-height:1.9}.t3 .voice-text strong{display:block;font-family:var(--font-serif);font-size:22px;line-height:1.55;margin-bottom:12px;color:var(--tl-text)}.t3 .voice-text br{display:none}
+.t3 .voice-meta,.t3 .tc-more{font-size:16px!important}
+.t3-komari{text-align:center;margin-top:44px}.t3-komari p{font-size:17px;margin-bottom:14px;color:var(--body-text)!important}
+.t3-komari .hero2-topics{justify-content:center;gap:12px}.t3-komari .hero2-topics li{background:#fff}.t3-komari .hero2-topics button{font-size:17px;padding:11px 20px}
+/* できること */
+.t3-sv{background:#fff!important}
+.t3-tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.t3 a.t3-tile:not(#_){display:flex;flex-direction:column;background:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none!important;color:var(--tl-text)!important}
+.t3 .t3-tile.wide{grid-column:1/-1}
+.t3-tt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 24px 36px}
+.t3-tt strong{font-family:var(--font-serif);font-size:32px;line-height:1.45}
+.t3-tile.wide .t3-tt strong{font-size:40px}
+.t3-tt span{font-size:18px;line-height:1.75;color:var(--body-text);margin-top:8px}
+.t3-tt em{font-style:normal;font-weight:700;font-size:17px;color:var(--forest-dark);margin-top:14px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.t3-tile img{width:100%;height:320px;object-fit:cover;margin-top:auto}.t3-tile.wide img{height:420px;object-position:50% 62%}
+/* 入門 */
+.t3 .nyumon-band{padding:112px 0}.t3 .nyumon-band h2{font-size:clamp(30px,3.3vw,46px)!important;line-height:1.45!important}
+.t3 .nyumon-band .nb-tag{font-size:18px}.t3 .nyumon-band .nb-lead{font-size:19px}
+/* 料金 */
+.t3-price{display:grid;grid-template-columns:repeat(3,1fr);max-width:1080px;margin:0 auto}
+.t3-price>div{text-align:center;padding:8px 20px}.t3-price>div+div{border-left:1px solid var(--tl-border)}
+.t3-price h3{font-family:var(--font-serif)!important;font-size:22px!important;line-height:1.5!important;margin:0!important;color:var(--tl-text)!important}
+.t3-price p{font-size:17px;line-height:1.75;color:var(--body-text)!important}
+.t3-price .n{font-size:52px;font-weight:900;line-height:1.3;color:var(--forest-dark)!important;margin:8px 0 6px;white-space:nowrap}.t3-price .n small{font-size:20px;margin:0 5px;font-weight:700}
+.t3-all{margin:44px auto 64px;max-width:1032px}
+.t3-all summary{list-style:none;display:flex;justify-content:center;cursor:pointer}.t3-all summary::-webkit-details-marker{display:none}
+.t3-all summary span{display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:0 34px;border:2px solid var(--forest);border-radius:99px;font-size:18px;font-weight:700;color:var(--forest-dark)}
+.t3-all summary span::after{content:"";width:10px;height:10px;border:solid var(--forest);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.t3-all[open] summary span::after{transform:translateY(3px) rotate(225deg)}
+.t3-allin{padding-top:44px}.t3-kaitei{text-align:center;font-size:16px;margin-bottom:24px!important}
+.t3 .pr-title{font-size:24px}.t3 .pr-lead,.t3 .pr-unit{font-size:16px}.t3 .pr-sched,.t3 .pr-note{font-size:14.5px}.t3 .pr-name{font-size:18px}.t3 a.pr-more{font-size:16px;min-height:48px}
+.t3 .pr-foot{border-left:0;text-align:center;background:none;padding:36px 20px 0}.t3 .pr-foot-main{font-size:19px}.t3 .pr-foot-sub{font-size:17px}
+/* 法人 */
+.t3 .business-card{border-radius:20px;box-shadow:none}.t3 .business-card img{height:210px}
+.t3 .business-card-body{padding:28px 26px 30px}.t3 .business-card-label{font-size:14px;letter-spacing:.02em}.t3 .business-card-status{font-size:14px}
+.t3 .business-card h3{font-size:23px}.t3 .business-card p{font-size:16.5px;line-height:1.8}.t3 .business-card-link{font-size:16px}
+/* 代表 */
+.t3 .about2-grid{grid-template-columns:400px 1fr;gap:64px}.t3 .about2-photo{width:400px;height:480px;border-radius:24px}
+.t3 .about2-label{font-size:16px;letter-spacing:.04em}.t3 .about2-name{font-size:40px!important}.t3 .about2-name small{font-size:18px}
+.t3 .about2-bio{font-size:18px;line-height:1.95}.t3 .about2-chip{font-size:15.5px}.t3 .about2-media-head{font-size:21px}.t3 .about2-media-text{font-size:17px}.t3 .about2-media-links a{font-size:16px;min-height:46px}
+/* 質問 */
+.t3 #faq{background:var(--cream)}
+.t3 .faq2-list{gap:0;max-width:860px;border-top:1px solid var(--chip-border)}
+.t3-q{border-bottom:1px solid var(--chip-border)}
+.t3-q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 6px;font-size:20px;font-weight:700;line-height:1.6;color:var(--tl-text)}.t3-q summary::-webkit-details-marker{display:none}
+.t3-q summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid var(--forest);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.t3-q[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.t3-q p{padding:0 40px 28px 6px;font-size:18px;line-height:1.9;color:var(--body-text)!important}
+.t3 .faq2-footer{font-size:17px;margin-top:40px;color:var(--body-text)!important}
+.t3 summary:focus-visible{outline:3px solid var(--forest);outline-offset:4px;border-radius:8px}
+/* 改行の整え */
+.t3 .nb{display:inline-block}.t3-q summary>i{font-style:normal}.t3-tt span .nb{margin:0;padding:0;font-size:inherit}
+.t3 main p,.t3 main h2,.t3 main h3,.t3-tt span,.t3 .voice-text strong,.t3-q summary,.t3 #access h2,.t3 .ol-text li{word-break:auto-phrase}.t3 .about2-bio,.t3 .t3-q p{word-break:normal!important}
+.t3-tk .tk-times li,.t3-tk .tk-times span{white-space:nowrap}
+@media(max-width:1000px){.t3 .about2-grid{grid-template-columns:280px 1fr;gap:36px}.t3 .about2-photo{width:280px;height:340px}.t3-price .n{font-size:40px}}
+@media(max-width:768px){
+.top3 .top3-trust{font-size:15.5px;margin-top:8px}.top3-trust span{white-space:nowrap}
+.top3-text{padding:26px 16px 24px}
+.t3 main>section:not(.top3):not(.nyumon-band),.t3 .nyumon-band{padding-top:72px;padding-bottom:72px}
+.t3 .tl-head{margin-bottom:34px}.t3 .tl-desc,.t3 .business-head p,.t3-tk .tk-lead{font-size:17px!important}
+.t3 .tl-title,.t3-tk h2{font-size:27px!important}
+.t3-tk .tk-next{gap:20px}.t3-tk .tk-date b{font-size:clamp(44px,13.6vw,56px)}.t3-tk .tk-date span{font-size:18px;margin:0 2px 0 1px}.t3-tk .tk-times li{font-size:16px;gap:8px}.t3-tk .tk-times span{padding:2px 9px}.t3-tk .tk-times b{font-size:21px}
+.t3 .voice-card{padding:26px 22px}.t3 .voice-text strong{font-size:20px}
+.t3-tiles{grid-template-columns:1fr;gap:16px}.t3-tt{padding:34px 18px 26px}.t3-tt strong,.t3-tile.wide .t3-tt strong{font-size:26px}.t3-tt span{font-size:17px}.t3-tile img,.t3-tile.wide img{height:220px}
+.t3-price{grid-template-columns:1fr}.t3-price>div{padding:24px 10px}.t3-price>div+div{border-left:0;border-top:1px solid var(--tl-border)}.t3-price .n{font-size:46px}
+.t3-all{margin:28px auto 44px}.t3-all summary span{font-size:17px;padding:0 24px}
+.t3 .about2-grid{grid-template-columns:1fr}.t3 .about2-photo{width:100%;max-width:340px;height:380px}.t3 .about2-name{font-size:32px!important}.t3 .about2-bio{font-size:17px}
+.t3-q summary{font-size:18px;padding:20px 2px}.t3-q p{font-size:17px;padding:0 12px 24px 2px}
+}
+</style>
 </head>
-<body>
+<body class="t3">
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
 
     <!-- ===================================================
@@ -883,125 +997,86 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
         <!-- ===================================================
              HERO
         =================================================== -->
-        <section id="home" class="hero2" aria-label="メインビジュアル">
-            <img class="hero2-img" src="images/smartphone-class-clean-v2.jpg" alt="スマホとタブレットを使う学習環境">
-            <div class="hero2-gradient" aria-hidden="true"></div>
-            <div class="container">
-                <div class="hero2-content">
-                    <p class="hero2-eyebrow">まちのデジタル寺子屋</p>
-                    <p class="hero2-shop">スマホ教室てらこ</p>
-                    <h1 class="hero2-title">なんでも、<br>何度でも聞いてください。</h1>
-                    <ul class="hero2-topics" aria-label="学べる内容（押すと、よくあるお困りごとが出ます）">
-                        <li><button type="button" data-sheet="sheet-sp" aria-haspopup="dialog">スマホ・タブレット</button></li>
-                        <li><button type="button" data-sheet="sheet-pc" aria-haspopup="dialog">パソコン</button></li>
-                        <li><button type="button" data-sheet="sheet-ai" aria-haspopup="dialog">AI・ChatGPT</button></li>
-                        <li><button type="button" data-sheet="sheet-video" aria-haspopup="dialog">動画編集</button></li>
-                    </ul>
-                    <p class="hero2-lead">はじめての方も、もっと使いこなしたい方も。<br>2〜8名の少人数で、あなたのペースに合わせます。<br>マンツーマンの個人レッスンも承ります。</p>
-                    <a href="#access" class="hero2-where" aria-label="教室の場所と駐車場の地図を見る">
-                        <svg class="hero2-where-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-                        <span class="hero2-where-text"><span class="hero2-where-main">教室の場所と駐車場</span><span class="hero2-where-sub">駐車場あり・出張もOK</span></span>
-                        <span class="hero2-where-go">地図</span>
-                    </a>
-                    <div class="hero2-actions">
-                        <a href="/taiken.html" class="btn-forest btn-green">無料体験会を見る</a>
-                        <a href="https://lin.ee/WACibGu" class="btn-line-solid btn-line" target="_blank" rel="noopener" aria-label="LINEで気軽に相談する（外部リンク）">LINEで気軽に相談</a>
-                    </div>
+        <section id="home" class="top3" aria-label="メインビジュアル">
+            <div class="top3-text">
+                <p class="top3-name"><span>まちのデジタル寺子屋</span> <span>スマホ教室てらこ</span></p>
+                <h1 class="top3-title"><span>なんでも、</span><span>何度でも聞いてください。</span></h1>
+                <p class="top3-lead"><span>スマホ・パソコン・AIを、</span><span>少人数でゆっくり学べる教室です。</span></p>
+                <p class="top3-trust"><span>年間300講座、</span><span>延べ1,000人以上に教えています。</span></p>
+                <div class="top3-actions">
+                    <a href="/taiken.html" class="btn-forest btn-green">無料体験会を見る</a>
+                    <a href="https://lin.ee/WACibGu" class="top3-line" target="_blank" rel="noopener" aria-label="LINEで気軽に相談する（外部リンク）">LINEで気軽に相談</a>
                 </div>
             </div>
+            <picture class="top3-photo"><source media="(max-width:768px)" srcset="images/lesson-oneonone-v2-web.jpg"><img src="images/lesson-oneonone-v2.jpg" alt="タブレットを指でさしながら、となりで教えている手元" fetchpriority="high"></picture>
         </section>
+        
 
         <!-- ===================================================
              実績バー
         =================================================== -->
-        <div class="trust-bar" aria-label="指導実績">
-            <div class="trust-item"><span class="trust-num">300<span class="trust-unit">講座</span></span><span class="trust-label">年間の実施数</span></div>
-            <div class="trust-sep" aria-hidden="true"></div>
-            <div class="trust-item"><span class="trust-num">1,000<span class="trust-unit">人以上</span></span><span class="trust-label">延べ受講者</span></div>
-            <div class="trust-sep" aria-hidden="true"></div>
-            <div class="trust-item"><span class="trust-num">20<span class="trust-unit">年以上</span></span><span class="trust-label">指導・接客の経験</span></div>
-        </div>
-
         <!-- 無料体験会（2026-12-29）。日程は予約アプリの講座カレンダーから自動で出る（site.js） -->
-        <section class="tk-band" aria-labelledby="tk-title">
+        <section class="tk-band t3-tk" aria-labelledby="tk-title">
             <div class="container">
-                <div class="tk-text"><h2 id="tk-title">はじめての方へ、無料体験会</h2><p class="tk-lead">45分、先生といっしょにさわってみる会です。</p></div>
+                <div class="tk-text"><h2 id="tk-title"><span class="nb">はじめての方へ、</span><span class="nb">無料体験会</span></h2><p class="tk-lead"><span class="nb">45分、先生といっしょに</span><span class="nb">さわってみる会です。</span></p></div>
                 <div class="tk-next" data-taiken="next" aria-live="polite" aria-busy="true"><p class="tk-wait">日程を読み込んでいます。</p></div>
                 <a href="/taiken.html" class="btn-forest btn-green tk-go">体験会を見る</a>
+                <div class="hero2 top3-where"><a href="#access" class="hero2-where" aria-label="教室の場所と駐車場の地図を見る">
+                        <svg class="hero2-where-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                        <span class="hero2-where-text"><span class="hero2-where-main">教室の場所と駐車場</span><span class="hero2-where-sub">駐車場あり・出張もOK</span></span>
+                        <span class="hero2-where-go">地図</span>
+                    </a></div>
+            </div>
+        </section>
+<section id="voices" class="tl-section" aria-label="教室でよくあるご相談">
+            <div class="container">
+                <div class="tl-head reveal">
+                    <h2 class="tl-title"><span class="nb">どんなことで、</span><span class="nb">お困りですか</span></h2>
+                    <p class="tl-desc"><span class="nb">こんなご相談から始まる方がほとんどです。</span><span class="nb">できるまで、</span><span class="nb">何度でも一緒にやります。</span></p>
+                </div>
+
+                <div class="voice-grid">
+                    <article class="voice-card reveal d1 tc-card-list" role="button" tabindex="0" data-sheet="sheet-sp" aria-haspopup="dialog">
+                        <p class="voice-text"><strong><span class="nb">「スマホが怖くて、</span><span class="nb">さわれない」</span></strong><br>電源の入れ方、電話のかけ方、LINEで文字と写真を送るところから。最初の1か月はここだけで十分です。</p>
+                        <div class="voice-meta">スマホ・タブレット教室</div>
+                        <span class="tc-more">くわしく見る ›</span>
+                    </article>
+                    <article class="voice-card reveal d2 tc-card-list" role="button" tabindex="0" data-sheet="sheet-kishu" aria-haspopup="dialog">
+                        <p class="voice-text"><strong><span class="nb">「機種変更したら、</span><span class="nb">全部わからなくなった」</span></strong><br>前の使い方に戻すところから始めます。その日のうちに、いつもの電話とLINEが使える状態を目指します。</p>
+                        <div class="voice-meta">個人レッスン</div>
+                        <span class="tc-more">くわしく見る ›</span>
+                    </article>
+                    <article class="voice-card reveal d3 tc-card-list" role="button" tabindex="0" data-sheet="sheet-ai" aria-haspopup="dialog">
+                        <p class="voice-text"><strong><span class="nb">「会社でAIを使えと</span><span class="nb">言われたけれど、</span><span class="nb">何から？」</span></strong><br>いまの仕事の中身に合わせて、どこで使えるかを一緒に考えます。研修は現場の水準に合わせて組み立てます。</p>
+                        <div class="voice-meta">パソコンAI教室・企業研修</div>
+                        <span class="tc-more">くわしく見る ›</span>
+                    </article>
+                </div>
+                <div class="t3-komari"><p>ほかのお困りごとも、分野から選べます。</p><ul class="hero2-topics" aria-label="学べる内容（押すと、よくあるお困りごとが出ます）">
+                        <li><button type="button" data-sheet="sheet-sp" aria-haspopup="dialog">スマホ・タブレット</button></li>
+                        <li><button type="button" data-sheet="sheet-pc" aria-haspopup="dialog">パソコン</button></li>
+                        <li><button type="button" data-sheet="sheet-ai" aria-haspopup="dialog">AI・ChatGPT</button></li>
+                        <li><button type="button" data-sheet="sheet-video" aria-haspopup="dialog">動画編集</button></li>
+                    </ul></div>
             </div>
         </section>
 
         <!-- ===================================================
              対象別入口
         =================================================== -->
-        <section class="audience-gateway" aria-labelledby="audience-title">
-            <div class="container">
-                <h2 class="audience-title" id="audience-title">目的から選ぶ</h2>
-                <div class="audience-grid">
-                    <a href="#services" class="audience-route detail-link">
-                        <span>
-                            <span class="audience-route-label">個人・ご家族の方</span>
-                            <span class="audience-route-title">教室で学びたい</span>
-                        </span>
-                    </a>
-                    <a href="#nyumon" class="audience-route detail-link">
-                        <span>
-                            <span class="audience-route-label">遠くの方・まず試したい方</span>
-                            <span class="audience-route-title">家で学びたい</span>
-                        </span>
-                    </a>
-                    <a href="#business" class="audience-route detail-link">
-                        <span>
-                            <span class="audience-route-label">学校・塾・法人・行政の方</span>
-                            <span class="audience-route-title">教材・研修を導入したい</span>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
+        
 
         <!-- ===================================================
              できること（サービス）
         =================================================== -->
-        <section id="services" class="tl-section">
+        <section id="services" class="tl-section t3-sv">
             <div class="container">
-                <div class="tl-head reveal">
-                    <h2 class="tl-title">できること</h2>
-                    <p class="tl-desc">少人数で、自分のペースに合わせて学べます。</p>
+                <div class="tl-head reveal"><h2 class="tl-title">できること</h2><p class="tl-desc"><span class="nb">少人数で、</span><span class="nb">自分のペースに合わせて学べます。</span></p></div>
+                <div class="t3-tiles">
+                    <a href="smartphone.html" class="t3-tile wide service-card reveal"><span class="t3-tt"><strong>スマホ・タブレット教室</strong><span><span class="nb">LINE、写真、キャッシュレス。</span><span class="nb">暮らしに役立つ使い方を。</span></span><em>講座と料金を見る</em></span><img src="images/smartphone-class-clean-v2.jpg" alt="スマホとタブレットを使う学習環境" loading="lazy"></a>
+                    <a href="ai.html" class="t3-tile service-card reveal"><span class="t3-tt"><strong>パソコンAI教室</strong><span><span class="nb">ChatGPTを、</span><span class="nb">生活や仕事に。</span></span><em>講座と料金を見る</em></span><img src="images/ai-school-clean-v2.jpg" alt="パソコンで学ぶ環境" loading="lazy"></a>
+                    <a href="lesson.html" class="t3-tile service-card reveal"><span class="t3-tt"><strong>個人レッスン</strong><span><span class="nb">聞きたいことだけを、</span><span class="nb">50分。</span></span><em>レッスンと料金を見る</em></span><img src="images/lesson-oneonone.jpg" alt="受講生のとなりで、タブレットを指さして教えている手元" loading="lazy"></a>
                 </div>
-
-                <div class="svc-grid">
-                    <a href="smartphone.html" class="svc-card service-card reveal d1" aria-label="スマホ・タブレット教室の詳細を見る">
-                        <img class="svc-img" src="images/smartphone-class-clean-v2.jpg" alt="スマホとタブレットを使う学習環境" loading="lazy">
-                        <div class="svc-body">
-                            <div class="svc-label">個人向け｜グループレッスン</div>
-                            <h3>スマホ・タブレット教室</h3>
-                            <p>LINE・写真・キャッシュレスまで、暮らしに役立つ使い方を。出張対応も。</p>
-                            <span class="svc-link">講座と料金を見る →</span>
-                        </div>
-                    </a>
-
-                    <a href="ai.html" class="svc-card service-card reveal d2" aria-label="パソコンAI教室の詳細を見る">
-                        <img class="svc-img" src="images/ai-school-clean-v2.jpg" alt="パソコンで創作を学ぶ環境" loading="lazy">
-                        <div class="svc-body">
-                            <div class="svc-label">個人向け｜グループレッスン</div>
-                            <h3>パソコンAI教室</h3>
-                            <p>ChatGPTを生活・仕事・創造に。やさしく丁寧にレクチャー。</p>
-                            <span class="svc-link">講座と料金を見る →</span>
-                        </div>
-                    </a>
-
-                    <a href="lesson.html" class="svc-card service-card reveal d3" aria-label="個人レッスンの詳細を見る">
-                        <img class="svc-img" src="images/lesson-oneonone-v2-web.jpg" alt="タブレットを挟んでマンツーマンで教わる手元" loading="lazy">
-                        <div class="svc-body">
-                            <div class="svc-label">個人向け｜マンツーマン</div>
-                            <h3>個人レッスン</h3>
-                            <p>聞きたいことだけを50分。あなたの困りごとに合わせて進めます。</p>
-                            <span class="svc-link">レッスンと料金を見る →</span>
-                        </div>
-                    </a>
-                </div>
-
             </div>
         </section>
 
@@ -1036,9 +1111,15 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
             <div class="container">
                 <div class="tl-head reveal">
                     <h2 class="tl-title">料金</h2>
-                    <div class="tl-desc">2026年9月改定・すべて税込です<br>入会金は、いまは0円です（通常5,000円）</div>
+                    <div class="tl-desc"><span class="nb">すべて税込です。</span><span class="nb">入会金は、いまは0円です</span><span class="nb">（通常5,000円）。</span></div>
                 </div>
 
+                <div class="t3-price reveal">
+                    <div><h3>スマホ・タブレット教室</h3><p class="n"><small>月</small>5,000<small>円から</small></p><p><span class="nb">2〜8名の少人数。</span><span class="nb">45分を月2回。</span></p></div>
+                    <div><h3>パソコンAI教室</h3><p class="n"><small>月</small>5,000<small>円から</small></p><p><span class="nb">2〜8名の少人数。</span><span class="nb">45分を月2回。</span></p></div>
+                    <div><h3>個人レッスン</h3><p class="n"><small>1回</small>8,000<small>円</small></p><p><span class="nb">50分のマンツーマン。</span><span class="nb">お得な回数券もあります。</span></p></div>
+                </div>
+                <details class="t3-all"><summary><span>すべてのコースと料金を見る</span></summary><div class="t3-allin"><p class="t3-kaitei">2026年9月改定</p>
                 <div class="pr-group reveal">
                     <div class="pr-head"><h3 class="pr-title">スマホ・タブレット教室</h3><span class="pr-lead">2〜8名の少人数　何回でも質問できます</span></div>
                     <div class="pr-grid">
@@ -1072,6 +1153,7 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
                         <div class="pr-card pr-one is-pick"><span class="pr-badge">一番お得</span><span class="pr-name">8回チケット</span><span class="pr-price">45,000<span class="pr-yen">円</span></span><span class="pr-unit">50分 × 8回</span><span class="pr-note">1回 5,625円・1年有効</span></div>
                     </div>
                     <a href="lesson.html" class="pr-more">レッスンの内容を見る</a>
+                </div></div></details>
                 <div class="ol-box reveal" id="online">
                     <div class="ol-text">
                         <h3>遠くの方は、オンラインで。</h3>
@@ -1085,11 +1167,9 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
                         
                     </div>
                 </div>
-                </div>
-
                 <div class="pr-foot reveal">
                     <span class="pr-foot-main">無料見学、いつでもどうぞ。</span>
-                    <span class="pr-foot-sub">講座日に都合が合わないときは、同じコースの別クラスへ振り替えできます。お申し込み・ご相談は、お電話またはLINEで。</span>
+                    <span class="pr-foot-sub"><span class="nb">講座日に都合が合わないときは、</span><span class="nb">同じコースの別クラスへ</span><span class="nb">振り替えできます。</span><span class="nb">お申し込み・ご相談は、</span><span class="nb">お電話またはLINEで。</span></span>
                 </div>
             </div>
         </section>
@@ -1100,8 +1180,8 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
         <section id="business" class="tl-section business-section">
             <div class="container">
                 <div class="business-head reveal">
-                    <h2 class="tl-title">法人・行政・教育機関の皆さまへ</h2>
-                    <p>AI講座教材を中心に、研修・講師派遣、映像制作まで支援します。</p>
+                    <h2 class="tl-title"><span class="nb">法人・行政・</span><span class="nb">教育機関の皆さまへ</span></h2>
+                    <p><span class="nb">AI講座教材を中心に、</span><span class="nb">研修・講師派遣、</span><span class="nb">映像制作まで支援します。</span></p>
                 </div>
                 <div class="business-grid">
                     <a href="kit.html" class="business-card detail-link reveal d1" aria-label="AI講座 完全実施キットの詳細を見る">
@@ -1175,32 +1255,7 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
         <!-- ===================================================
              教室でよくあるご相談
         =================================================== -->
-        <section id="voices" class="tl-section" aria-label="教室でよくあるご相談">
-            <div class="container">
-                <div class="tl-head reveal">
-                    <h2 class="tl-title">教室でよくあるご相談</h2>
-                    <p class="tl-desc">こんなところから始まる方がほとんどです。できるまで、何度でも一緒にやります。</p>
-                </div>
-
-                <div class="voice-grid">
-                    <article class="voice-card reveal d1 tc-card-list" role="button" tabindex="0" data-sheet="sheet-sp" aria-haspopup="dialog">
-                        <p class="voice-text"><strong>「スマホが怖くて、さわれない」</strong><br>電源の入れ方、電話のかけ方、LINEで文字と写真を送るところから。最初の1か月はここだけで十分です。</p>
-                        <div class="voice-meta">スマホ・タブレット教室</div>
-                        <span class="tc-more">くわしく見る ›</span>
-                    </article>
-                    <article class="voice-card reveal d2 tc-card-list" role="button" tabindex="0" data-sheet="sheet-kishu" aria-haspopup="dialog">
-                        <p class="voice-text"><strong>「機種変更したら、全部わからなくなった」</strong><br>前の使い方に戻すところから始めます。その日のうちに、いつもの電話とLINEが使える状態を目指します。</p>
-                        <div class="voice-meta">個人レッスン</div>
-                        <span class="tc-more">くわしく見る ›</span>
-                    </article>
-                    <article class="voice-card reveal d3 tc-card-list" role="button" tabindex="0" data-sheet="sheet-ai" aria-haspopup="dialog">
-                        <p class="voice-text"><strong>「会社でAIを使えと言われたけれど、何から？」</strong><br>いまの仕事の中身に合わせて、どこで使えるかを一緒に考えます。研修は現場の水準に合わせて組み立てます。</p>
-                        <div class="voice-meta">パソコンAI教室・企業研修</div>
-                        <span class="tc-more">くわしく見る ›</span>
-                    </article>
-                </div>
-            </div>
-        </section>
+        
 
         <!-- ===================================================
              FAQ
@@ -1209,30 +1264,15 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
             <div class="container">
                 <div class="tl-head reveal">
                     <h2 class="tl-title">よくある質問</h2>
-                    <p class="tl-desc">お問い合わせ前にご確認ください。</p>
+                    <p class="tl-desc">質問を押すと、答えが開きます。</p>
                 </div>
 
                 <div class="faq2-list">
-                    <div class="faq2-item reveal d1">
-                        <div class="faq2-q"><span class="faq2-q-mark">Q</span><span class="faq2-q-text">スマホを初めて持った初心者でも大丈夫ですか？</span></div>
-                        <p class="faq2-a">もちろんです。初めて触る方から使いこなしたい方まで、20年以上の接客・指導経験を持つ講師が丁寧にお伝えします。</p>
-                    </div>
-                    <div class="faq2-item reveal d2">
-                        <div class="faq2-q"><span class="faq2-q-mark">Q</span><span class="faq2-q-text">料金はいくらですか？</span></div>
-                        <p class="faq2-a">スマホ教室・パソコンAI教室は月2回5,000円〜のコース制です。個人レッスン（マンツーマン50分）は単発8,000円から（月謝制の教室の会員さまは1回5,000円）、月謝制・チケット制もございます。</p>
-                    </div>
-                    <div class="faq2-item reveal d3">
-                        <div class="faq2-q"><span class="faq2-q-mark">Q</span><span class="faq2-q-text">出張・訪問での指導は可能ですか？</span></div>
-                        <p class="faq2-a">はい、西都市および宮崎県内を中心に出張対応しています。公民館・地区館・事業所への訪問指導もご相談ください。</p>
-                    </div>
-                    <div class="faq2-item reveal d4">
-                        <div class="faq2-q"><span class="faq2-q-mark">Q</span><span class="faq2-q-text">少人数制とは何名くらいですか？</span></div>
-                        <p class="faq2-a">基本は2〜8名の少人数クラスです。少人数ならではの個別対応で、わからないことをその場で解決できます。</p>
-                    </div>
-                    <div class="faq2-item reveal d5">
-                        <div class="faq2-q"><span class="faq2-q-mark">Q</span><span class="faq2-q-text">法人・自治体からの依頼も受けていますか？</span></div>
-                        <p class="faq2-a">はい、行政機関・企業・公民館・地域団体からの研修・講座依頼を多数承っています。内容はカスタマイズ対応、お見積もりは無料です。</p>
-                    </div>
+                    <details class="t3-q"><summary><i><span class="nb">スマホを初めて持った</span><span class="nb">初心者でも大丈夫ですか？</span></i></summary><p>もちろんです。初めて触る方から使いこなしたい方まで、20年以上の接客・指導経験を持つ講師が丁寧にお伝えします。</p></details>
+                    <details class="t3-q"><summary><i>料金はいくらですか？</i></summary><p>スマホ教室・パソコンAI教室は月2回5,000円〜のコース制です。個人レッスン（マンツーマン50分）は単発8,000円から（月謝制の教室の会員さまは1回5,000円）、月謝制・チケット制もございます。</p></details>
+                    <details class="t3-q"><summary><i>出張・訪問での指導は可能ですか？</i></summary><p>はい、西都市および宮崎県内を中心に出張対応しています。公民館・地区館・事業所への訪問指導もご相談ください。</p></details>
+                    <details class="t3-q"><summary><i>少人数制とは何名くらいですか？</i></summary><p>基本は2〜8名の少人数クラスです。少人数ならではの個別対応で、わからないことをその場で解決できます。</p></details>
+                    <details class="t3-q"><summary><i><span class="nb">法人・自治体からの依頼も</span><span class="nb">受けていますか？</span></i></summary><p>はい、行政機関・企業・公民館・地域団体からの研修・講座依頼を多数承っています。内容はカスタマイズ対応、お見積もりは無料です。</p></details>
                 </div>
 
                 <p class="faq2-footer reveal">
