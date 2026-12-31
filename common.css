@@ -71,10 +71,21 @@ a.ol-pay:not(#_){color:var(--forest-dark,#2f5540)!important;font-size:16px;font-
 header{position:sticky!important;top:0}
 .hero2,.top3,.page-hero{margin-top:0!important}
 @media(max-width:1000px){header .nav-wrap{position:absolute!important;top:100%!important;max-height:calc(100vh - 110px);overflow-y:auto}}
-/* 左上は教室の名前。TERACOLABO のロゴは下の欄へ */
-.logo a.na{font:600 22px/1.2 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.04em;color:#1c2620;white-space:nowrap;min-height:44px;padding:0!important}
-@media(max-width:1200px){.logo a.na{font-size:20px}}
-@media(max-width:430px){.logo a.na{font-size:18px;letter-spacing:.02em}}
+/* 左上：小さい TERACOLABO のロゴ＋教室の名前。名刺から来た人が、同じ所だと分かるように（2026-12-31 藤崎さん）。映像サイトも同じ位置・同じ大きさ */
+header .logo a.na{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:5px;height:auto!important;min-height:64px;padding:0!important;font:600 20px/1.2 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.04em;color:#1c2620;white-space:nowrap}
+header .logo a.na img.na-l{width:132px!important;height:auto!important;max-width:none!important;margin:0!important;display:block}
+@media(max-width:1200px){header .logo a.na{font-size:18px}header .logo a.na img.na-l{width:120px!important}}
+@media(max-width:430px){header .logo a.na{font-size:17px;letter-spacing:.02em}header .logo a.na img.na-l{width:112px!important}}
 .access-footer .footer-bottom{flex-direction:column!important;align-items:center;text-align:center}
 .ft-logo{display:block;width:216px;height:auto;filter:brightness(0) invert(1);margin:12px 0 14px}
 @media(min-width:1001px){header nav .container{max-width:1288px!important}} /* 左上の名前と右端を、帯・映像サイトとそろえる */
+
+/* 講座内容の小見出し（パソコンの基本／AIの使い方） */
+.tl-sub{font-family:var(--font-serif);font-size:21px;font-weight:700;line-height:1.5;color:var(--tl-text);margin:0 0 6px}
+.tl-sub + p{margin:0 0 18px;line-height:1.8}
+.tl-after + .tl-sub{margin-top:52px}
+.tl-after{margin:18px 0 0;line-height:1.8}
+.tl-after a{color:var(--forest-dark,#2f5540)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:4px}
+/* 上の欄の高さを、トップと中のページでそろえる（ページを移っても左上が動かないように） */
+@media(min-width:1001px){header nav .container{height:64px!important;min-height:0!important}}
+.page-lead .nb{display:inline-block}
