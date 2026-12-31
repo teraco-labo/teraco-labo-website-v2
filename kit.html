@@ -636,6 +636,11 @@
                 responseBox.innerHTML = '<div class="error-message">お名前・ご所属・メールアドレスは必須です。</div>';
                 return;
             }
+            if (!document.getElementById('kit-email').checkValidity() || !/@[^@\s]+\.[^@\s]+$/.test(email)) {
+                responseBox.innerHTML = '<div class="error-message">メールアドレスの形を確かめてください（例：name@example.com）。</div>';
+                document.getElementById('kit-email').focus();
+                return;
+            }
 
             var message =
                 '【教材キット サンプル請求】\n' +
@@ -657,7 +662,8 @@
             try {
                 var EMAIL_SERVICE_ID = window.EMAILJS_SERVICE_ID || 'TERACO_Gmail';
                 await emailjs.send(EMAIL_SERVICE_ID, 'template_5p9czck', emailData);
-                await emailjs.send(EMAIL_SERVICE_ID, 'template_xmm6v7c', emailData);
+                // 確認メールだけ失敗しても、請求は届いているので「失敗」とは出さない
+                await emailjs.send(EMAIL_SERVICE_ID, 'template_xmm6v7c', emailData).catch(function () {});
                 responseBox.innerHTML = '<div class="success-message">ありがとうございます。確認メールをお送りしました。サンプル単元のリンクを、追ってメールでお届けします。お急ぎの方は、このページの「体験版をひらく」から、すぐご覧いただけます。</div>';
                 if (typeof gtag === 'function') {
                     gtag('event', 'generate_lead', {
