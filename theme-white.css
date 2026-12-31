@@ -7,8 +7,7 @@
   - Modern minimal UI to match logotype (fonts + outline buttons + chips)
 */
 
-/* Google Font: M PLUS Rounded 1c */
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap');
+/* 文字の形 M PLUS Rounded 1c は、使うページ（問い合わせ欄）の側で読む。トップの表示を待たせないため */
 
 :root {
   --primary-blue: #2563eb;

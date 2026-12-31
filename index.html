@@ -27,6 +27,8 @@
       "@graph": [
         {
           "@type": ["LocalBusiness", "EducationalOrganization"],
+          "@id": "https://teraco-labo.com/#kyoshitsu",
+          "priceRange": "月5,000円〜",
           "name": "スマホ教室てらこ",
           "alternateName": ["テラコラボ", "スマホ教室TERACO", "TERACOLABO", "TERACO.LABO", "てらこ", "テラコ", "てらこや", "まちのデジタル寺子屋"],
           "description": "宮崎県西都市のスマホ教室てらこ。まちのデジタル寺子屋として、スマホ教室・パソコン教室・AI講座・個人レッスン・映像制作を行う。運営はTERACOLABO。",
@@ -65,7 +67,7 @@
             { "@type": "Question", "name": "料金はいくらですか？",
               "acceptedAnswer": { "@type": "Answer", "text": "スマホ教室・パソコンAI教室は月2回5,000円からのコース制です。個人レッスン（マンツーマン50分）は単発8,000円から、月謝制・チケット制もご用意しています。" }},
             { "@type": "Question", "name": "スマホを初めて持った初心者でも大丈夫ですか？",
-              "acceptedAnswer": { "@type": "Answer", "text": "もちろんです！スマホを初めて触る方から、もっと使いこなしたい方まで、丁寧にサポートします。20年以上の接客・指導経験を持つ講師が、わかりやすくお伝えします。" }},
+              "acceptedAnswer": { "@type": "Answer", "text": "もちろんです。初めて触る方から使いこなしたい方まで、20年以上の接客・指導経験を持つ講師が丁寧にお伝えします。" }},
             { "@type": "Question", "name": "出張・訪問での指導は可能ですか？",
               "acceptedAnswer": { "@type": "Answer", "text": "はい、西都市および宮崎県内を中心に出張対応しています。公民館・地区館・事業所への訪問指導のご相談もお気軽にどうぞ。" }},
             { "@type": "Question", "name": "少人数制とは何名くらいですか？",
@@ -90,7 +92,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet"></noscript>
 
     <style>
     /* =========================================================
@@ -1015,7 +1017,7 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
                     <a href="https://lin.ee/WACibGu" class="top3-line" target="_blank" rel="noopener" aria-label="LINEで気軽に相談する（外部リンク）">LINEで気軽に相談</a>
                 </div>
             </div>
-            <picture class="top3-photo"><source media="(max-width:768px)" srcset="images/lesson-oneonone-v2-web.jpg"><img src="images/lesson-oneonone-v2.jpg" alt="タブレットを指でさしながら、となりで教えている手元" fetchpriority="high"></picture>
+            <picture class="top3-photo"><source media="(max-width:768px)" srcset="images/lesson-oneonone-v2-web.webp"><img src="images/lesson-oneonone-v2.webp" alt="タブレットを指でさしながら、となりで教えている手元" fetchpriority="high"></picture>
         </section>
         
 
@@ -1080,9 +1082,9 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
             <div class="container">
                 <div class="tl-head reveal"><h2 class="tl-title">できること</h2><p class="tl-desc"><span class="nb">少人数で、</span><span class="nb">自分のペースに合わせて学べます。</span></p></div>
                 <div class="t3-tiles">
-                    <a href="smartphone.html" class="t3-tile wide service-card reveal"><span class="t3-tt"><strong>スマホ・タブレット教室</strong><span><span class="nb">LINE、写真、キャッシュレス。</span><span class="nb">暮らしに役立つ使い方を。</span></span><em>講座と料金を見る</em></span><img src="images/smartphone-class-clean-v2.jpg" alt="スマホとタブレットを使う学習環境" loading="lazy"></a>
-                    <a href="ai.html" class="t3-tile service-card reveal"><span class="t3-tt"><strong>パソコンAI教室</strong><span><span class="nb">ChatGPTを、</span><span class="nb">生活や仕事に。</span></span><em>講座と料金を見る</em></span><img src="images/ai-school-clean-v2.jpg" alt="パソコンで学ぶ環境" loading="lazy"></a>
-                    <a href="lesson.html" class="t3-tile service-card reveal"><span class="t3-tt"><strong>個人レッスン</strong><span><span class="nb">聞きたいことだけを、</span><span class="nb">50分。</span></span><em>レッスンと料金を見る</em></span><img src="images/lesson-tonari-v3.jpg" alt="スマホを持つ手元と、となりから画面を指さす手のイメージ" loading="lazy"></a>
+                    <a href="smartphone.html" class="t3-tile wide service-card reveal"><span class="t3-tt"><strong>スマホ・タブレット教室</strong><span><span class="nb">LINE、写真、キャッシュレス。</span><span class="nb">暮らしに役立つ使い方を。</span></span><em>講座と料金を見る</em></span><img src="images/smartphone-class-clean-v2.webp" alt="スマホとタブレットを使う学習環境" loading="lazy"></a>
+                    <a href="ai.html" class="t3-tile service-card reveal"><span class="t3-tt"><strong>パソコンAI教室</strong><span><span class="nb">ChatGPTを、</span><span class="nb">生活や仕事に。</span></span><em>講座と料金を見る</em></span><img src="images/ai-school-clean-v2.webp" alt="パソコンで学ぶ環境" loading="lazy"></a>
+                    <a href="lesson.html" class="t3-tile service-card reveal"><span class="t3-tt"><strong>個人レッスン</strong><span><span class="nb">聞きたいことだけを、</span><span class="nb">50分。</span></span><em>レッスンと料金を見る</em></span><img src="images/lesson-tonari-v3.webp" alt="スマホを持つ手元と、となりから画面を指さす手のイメージ" loading="lazy"></a>
                 </div>
             </div>
         </section>
@@ -1229,7 +1231,7 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
         <section id="about" class="tl-section bg-white">
             <div class="container">
                 <div class="about2-grid reveal">
-                    <img class="about2-photo" src="images/fujisaki-portrait-web.jpg" alt="代表 藤﨑秀一">
+                    <img class="about2-photo" loading="lazy" width="1280" height="1229" src="images/fujisaki-portrait-web.webp" alt="代表 藤﨑秀一">
                     <div>
                         <p class="about2-label">代表紹介｜講師・映像作家</p>
                         <h2 class="about2-name">藤﨑 秀一<small>てらこ先生</small></h2>
