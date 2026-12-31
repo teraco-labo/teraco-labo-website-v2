@@ -66,3 +66,15 @@ a.ol-btn:not(#_):hover{background:var(--forest-dark,#2f5540)}
 .ol-cond{font-size:14.5px;line-height:1.75;color:var(--tl-text,#2b2823)}
 .ol-cond strong{font-weight:700}
 a.ol-pay:not(#_){color:var(--forest-dark,#2f5540)!important;font-size:16px;font-weight:700;text-decoration:underline!important;text-underline-offset:4px;padding:8px 0}
+
+/* 映像制作サイトとの行き来（2026-12-31）。いちばん上の帯（kazoku.css）は流れて消え、上の欄だけが残る */
+header{position:sticky!important;top:0}
+.hero2,.top3,.page-hero{margin-top:0!important}
+@media(max-width:1000px){header .nav-wrap{position:absolute!important;top:100%!important;max-height:calc(100vh - 110px);overflow-y:auto}}
+/* 左上は教室の名前。TERACOLABO のロゴは下の欄へ */
+.logo a.na{font:600 22px/1.2 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.04em;color:#1c2620;white-space:nowrap;min-height:44px;padding:0!important}
+@media(max-width:1200px){.logo a.na{font-size:20px}}
+@media(max-width:430px){.logo a.na{font-size:18px;letter-spacing:.02em}}
+.access-footer .footer-bottom{flex-direction:column!important;align-items:center;text-align:center}
+.ft-logo{display:block;width:216px;height:auto;filter:brightness(0) invert(1);margin:12px 0 14px}
+@media(min-width:1001px){header nav .container{max-width:1288px!important}} /* 左上の名前と右端を、帯・映像サイトとそろえる */

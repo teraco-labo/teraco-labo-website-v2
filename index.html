@@ -54,7 +54,7 @@
               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "パソコン教室・AI講座"}},
               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "個人レッスン（マンツーマン）"}},
               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "外部講師・研修サービス"}},
-              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "映像制作・ドローン撮影"}}
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "映像制作・ドローン撮影", "url": "https://eizo.teraco-labo.com/"}}
             ]
           },
           "areaServed": { "@type": "AdministrativeArea", "name": "宮崎県西都市" }
@@ -845,11 +845,12 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
 @media(max-width:1000px){.nb-in{grid-template-columns:1fr;gap:36px}}
 @media(max-width:768px){.nyumon-band{padding:56px 0}.nyumon-band h2{font-size:27px}.nyumon-band .nb-btn{width:100%}.audience-grid{grid-template-columns:1fr!important}}
 </style>
+<link rel="stylesheet" href="/kazoku.css">
 <link rel="stylesheet" href="/common.css">
 <script src="/site.js" defer></script>
 <style id="top3">
 /* 2026-12-31 トップを作り直し：余白を広く・ボタンを絞る・文字を大きく（前の形は tag hp-before-20261231） */
-.top3{margin-top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));min-height:640px;max-height:980px;display:flex;flex-direction:column;background:var(--cream)}
+.top3{margin-top:0;height:calc(100vh - 109px);height:calc(100svh - 109px);min-height:640px;max-height:980px;display:flex;flex-direction:column;background:var(--cream)}
 .top3-text{flex:none;text-align:center;padding:clamp(34px,5.4vh,60px) 24px clamp(30px,4.6vh,48px)}
 .top3-text span{display:inline-block}
 .top3 .top3-name{font-family:var(--font-serif);font-weight:700;font-size:19px;letter-spacing:.08em;color:var(--forest)!important;line-height:1.6}
@@ -861,7 +862,7 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
 .top3-photo{flex:1 1 0;min-height:0;display:block;overflow:hidden}
 .top3-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 @media(max-width:768px){
-.top3{height:calc(100svh - var(--header-h) - 60px);min-height:520px}
+.top3{height:calc(100svh - var(--header-h) - 104px);min-height:520px}
 .top3-text{padding:30px 16px 28px}
 .top3 .top3-name{font-size:16px;letter-spacing:.04em}
 .top3-name span+span{margin-left:.4em}
@@ -968,11 +969,17 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
     <!-- ===================================================
          HEADER
     =================================================== -->
+    <nav class="kazoku" aria-label="TERACOLABOのサイト切り替え">
+        <div class="kazoku-in">
+            <a href="https://teraco-labo.com/" aria-current="true">スマホ教室てらこ</a>
+            <a href="https://eizo.teraco-labo.com/">映像制作<span>（会社・行政の方）</span></a>
+        </div>
+    </nav>
     <header>
         <nav aria-label="メインメニュー">
             <div class="container">
                 <div class="logo">
-                    <a href="/" aria-label="TERACOLABO トップページへ"><img src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO ロゴ"></a>
+                    <a class="na" href="/">スマホ教室てらこ</a>
                 </div>
                 <div class="nav-wrap" id="nav-wrap">
                     <ul class="nav-menu" id="nav-menu">
@@ -999,7 +1006,7 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
         =================================================== -->
         <section id="home" class="top3" aria-label="メインビジュアル">
             <div class="top3-text">
-                <p class="top3-name"><span>まちのデジタル寺子屋</span> <span>スマホ教室てらこ</span></p>
+                <p class="top3-name"><span>まちのデジタル寺子屋</span></p>
                 <h1 class="top3-title"><span>なんでも、</span><span>何度でも聞いてください。</span></h1>
                 <p class="top3-lead"><span>スマホ・パソコン・AIを、</span><span>少人数でゆっくり学べる教室です。</span></p>
                 <p class="top3-trust"><span>年間300講座、</span><span>延べ1,000人以上に教えています。</span></p>
@@ -1203,13 +1210,13 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
                             <span class="business-card-link">サービスを見る →</span>
                         </div>
                     </a>
-                    <a href="video.html" class="business-card detail-link reveal d3" aria-label="映像制作・ドローン撮影の詳細を見る">
+                    <a href="https://eizo.teraco-labo.com/" class="business-card detail-link reveal d3" aria-label="映像制作・ドローン撮影の詳細を見る">
                         <img src="images/video-production-web.jpg" alt="映像制作・ドローン撮影" loading="lazy">
                         <div class="business-card-body">
                             <span class="business-card-label">企業・行政・地域向け</span>
                             <h3>映像制作・ドローン</h3>
                             <p>事業紹介や地域PRを、撮影・編集・空撮まで一貫して制作します。</p>
-                            <span class="business-card-link">制作サービスを見る →</span>
+                            <span class="business-card-link">作品を見る →</span>
                         </div>
                     </a>
                 </div>
@@ -1314,10 +1321,10 @@ body main a#nyumon-btn.nb-btn,body a#nyumon-btn.nb-btn,#nyumon #nyumon-btn{color
             <nav class="ft-map" aria-label="ページの一覧">
                 <div><h3>教室に通う</h3><ul><li><a href="/taiken.html">無料体験会</a></li><li><a href="/smartphone.html">スマホ・タブレット教室</a></li><li><a href="/ai.html">パソコンAI教室</a></li><li><a href="/lesson.html">個人レッスン</a></li><li><a href="/map.html">地図と駐車場</a></li></ul></div>
                 <div><h3>家で学ぶ</h3><ul><li><a href="https://members.teraco-labo.com/">寺子屋に入門（無料）</a></li><li><a href="https://teraco-labo.github.io/line-outou/" target="_blank" rel="noopener">てらこ図書館</a></li><li><a href="https://www.youtube.com/@teracosensei" target="_blank" rel="noopener">YouTube てらこ先生</a></li></ul></div>
-                <div><h3>学校・法人・行政の方</h3><ul><li><a href="/kit.html">AI講座 教材キット</a></li><li><a href="/instructor.html">研修・講師派遣</a></li><li><a href="/video.html">映像制作・ドローン</a></li></ul></div>
+                <div><h3>学校・法人・行政の方</h3><ul><li><a href="/kit.html">AI講座 教材キット</a></li><li><a href="/instructor.html">研修・講師派遣</a></li><li><a href="https://eizo.teraco-labo.com/">映像制作・ドローン</a></li></ul></div>
                 <div><h3>ご案内</h3><ul><li><a href="/pwa-reserve/">生徒さんの講座予約</a></li><li><a href="/contact.html">お問い合わせ</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li><li><a href="/tokusho.html">特定商取引法に基づく表記</a></li></ul></div>
             </nav>
-            <div class="footer-bottom"><span>スマホ教室てらこは、TERACOLABO が運営しています。&copy; 2026 TERACOLABO</span></div>
+            <div class="footer-bottom"><img class="ft-logo" src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO"><span>スマホ教室てらこは、TERACOLABO が運営しています。&copy; 2026 TERACOLABO</span></div>
         </div>
     </footer>
 

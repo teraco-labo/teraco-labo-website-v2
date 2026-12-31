@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/logo-k4.css">
 <style>
 /* 無料体験会（2026-12-29） */
-.tk-hero{padding:calc(var(--header-h) + 52px) 0 60px;background:linear-gradient(180deg,#fff 0%,var(--cream) 100%)}
+.tk-hero{padding:52px 0 60px;background:linear-gradient(180deg,#fff 0%,var(--cream) 100%)}
 .tk-hero .container{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:center}
 .tk-hero h1{font-family:var(--font-serif);font-size:39px;line-height:1.5;font-weight:700;margin:0 0 18px}
 .tk-hero .lead{font-size:18px;line-height:2;color:var(--body-text);margin:0 0 26px;max-width:30em}
@@ -72,7 +72,7 @@
 .tk-hp{position:absolute;left:-9999px}
 .tk-alt{text-align:center;margin:26px 0 0;font-size:17px}.tk-alt a{color:var(--forest);font-weight:700}
 @media(max-width:1000px){.tk-hero .container{grid-template-columns:1fr;gap:38px}.tk-dates{max-width:560px}}
-@media(max-width:768px){.tk-hero{padding:calc(var(--header-h) + 30px) 0 44px}.tk-hero h1{font-size:26px}.tk-hero .lead{font-size:17px}
+@media(max-width:768px){.tk-hero{padding:30px 0 44px}.tk-hero h1{font-size:26px}.tk-hero .lead{font-size:17px}
  .tk-facts div{padding:0 16px}.tk-facts dt{font-size:14px}.tk-facts dd{font-size:20px}.tk-hero .go a{width:100%}
  .tk-dates{padding:22px 20px 6px}.tk-day.first .tk-date b{font-size:44px}
  .tk-do,.tk-two{grid-template-columns:1fr;gap:34px}.tk-do li{padding:0 0 0 56px;border:0;position:relative}.tk-do li:first-child{padding-left:56px}.tk-do li::before{position:absolute;left:0;top:-4px}
@@ -80,16 +80,23 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script src="/email-config.js" defer></script>
+<link rel="stylesheet" href="/kazoku.css">
 <link rel="stylesheet" href="/common.css">
 <script src="/site.js" defer></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+    <nav class="kazoku" aria-label="TERACOLABOのサイト切り替え">
+        <div class="kazoku-in">
+            <a href="https://teraco-labo.com/" aria-current="true">スマホ教室てらこ</a>
+            <a href="https://eizo.teraco-labo.com/">映像制作<span>（会社・行政の方）</span></a>
+        </div>
+    </nav>
     <header>
         <nav aria-label="メインメニュー">
             <div class="container">
                 <div class="logo">
-                    <a href="/" aria-label="TERACOLABO トップページへ"><img src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO ロゴ"></a>
+                    <a class="na" href="/">スマホ教室てらこ</a>
                 </div>
                 <div class="nav-wrap" id="nav-wrap">
                     <ul class="nav-menu" id="nav-menu">
@@ -202,10 +209,10 @@
             <nav class="ft-map" aria-label="ページの一覧">
                 <div><h3>教室に通う</h3><ul><li><a href="/taiken.html">無料体験会</a></li><li><a href="/smartphone.html">スマホ・タブレット教室</a></li><li><a href="/ai.html">パソコンAI教室</a></li><li><a href="/lesson.html">個人レッスン</a></li><li><a href="/map.html">地図と駐車場</a></li></ul></div>
                 <div><h3>家で学ぶ</h3><ul><li><a href="https://members.teraco-labo.com/">寺子屋に入門（無料）</a></li><li><a href="https://teraco-labo.github.io/line-outou/" target="_blank" rel="noopener">てらこ図書館</a></li><li><a href="https://www.youtube.com/@teracosensei" target="_blank" rel="noopener">YouTube てらこ先生</a></li></ul></div>
-                <div><h3>学校・法人・行政の方</h3><ul><li><a href="/kit.html">AI講座 教材キット</a></li><li><a href="/instructor.html">研修・講師派遣</a></li><li><a href="/video.html">映像制作・ドローン</a></li></ul></div>
+                <div><h3>学校・法人・行政の方</h3><ul><li><a href="/kit.html">AI講座 教材キット</a></li><li><a href="/instructor.html">研修・講師派遣</a></li><li><a href="https://eizo.teraco-labo.com/">映像制作・ドローン</a></li></ul></div>
                 <div><h3>ご案内</h3><ul><li><a href="/pwa-reserve/">生徒さんの講座予約</a></li><li><a href="/contact.html">お問い合わせ</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li><li><a href="/tokusho.html">特定商取引法に基づく表記</a></li></ul></div>
             </nav>
-            <div class="footer-bottom"><span>スマホ教室てらこは、TERACOLABO が運営しています。&copy; 2026 TERACOLABO</span></div>
+            <div class="footer-bottom"><img class="ft-logo" src="/images/teracolabo-logo-k4-noen.png" alt="TERACOLABO"><span>スマホ教室てらこは、TERACOLABO が運営しています。&copy; 2026 TERACOLABO</span></div>
         </div>
     </footer>
     <div class="sticky-cta" role="group" aria-label="お問い合わせ手段">

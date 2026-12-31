@@ -1,0 +1,12 @@
+/* 2つのサイトをつなぐ帯。教室側・映像側で、同じファイルをそのまま使う。
+   色は教室のホームページの生成り（#f2ecdf）と深緑（#3f6b4f）。 */
+.kazoku{background:#f2ecdf;font-family:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',Meiryo,sans-serif;line-height:1.4}
+.kazoku-in{box-sizing:border-box;max-width:1288px;margin:0 auto;padding:0 24px;display:flex;justify-content:flex-end}
+.kazoku a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;font-size:14px;font-weight:500;color:#4a453c;text-decoration:none;white-space:nowrap}
+.kazoku a:hover{text-decoration:underline;text-underline-offset:4px}
+.kazoku a[aria-current]{background:#3f6b4f;color:#fff;font-weight:700}
+.kazoku a:focus-visible{outline:3px solid #1d3b2a;outline-offset:-3px}
+@media(max-width:600px){
+  .kazoku-in{padding:0}
+  .kazoku a{flex:1 1 auto;padding:0 8px;font-size:13px}
+}
